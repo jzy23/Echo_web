@@ -111,9 +111,7 @@ onBeforeUnmount(() => {
           </a>
           <a
             class="secondary-action"
-            href="/media/vehicle-comparison.mp4"
-            target="_blank"
-            rel="noopener"
+            href="#demo"
           >
             <span class="play-icon" aria-hidden="true">
               <svg viewBox="0 0 18 18"><path d="m7 5 6 4-6 4Z" /></svg>

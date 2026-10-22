@@ -5,7 +5,10 @@ function loadPlaywright() {
   const candidates = [
     process.env.PLAYWRIGHT_MODULE_PATH,
     "playwright",
+    "playwright-core",
+    path.resolve(process.cwd(), "frontend", "node_modules", "playwright-core"),
     path.resolve(path.dirname(process.execPath), "..", "node_modules", "playwright"),
+    path.resolve(path.dirname(process.execPath), "..", "node_modules", "playwright-core"),
   ].filter(Boolean);
 
   for (const candidate of candidates) {
@@ -17,7 +20,7 @@ function loadPlaywright() {
   }
 
   throw new Error(
-    "Playwright is unavailable. Install it in the Node environment or set PLAYWRIGHT_MODULE_PATH to the Playwright module directory.",
+    "Playwright is unavailable. Run `pnpm install` in frontend/ before visual QA.",
   );
 }
 
@@ -68,31 +71,99 @@ async function assertPrimarySectionsExist(page) {
   );
 }
 
-async function assertDemoLink(page) {
-  const demoLink = page.locator("#demo a.demo-trigger");
-  assert((await demoLink.count()) === 1, "Demo action is not a semantic link");
-  assert(await demoLink.evaluate((link) => link.tabIndex >= 0), "Demo link is not keyboard focusable");
+async function assertDemoExperience(page) {
+  const demoSection = page.locator("#demo");
+  await demoSection.scrollIntoViewIfNeeded();
 
-  await demoLink.focus();
-  assert(await demoLink.evaluate((link) => document.activeElement === link), "Demo link cannot receive focus");
-  const focusOutline = await demoLink.evaluate((link) => {
-    const styles = getComputedStyle(link);
+  const mainCase = demoSection.locator(".main-case");
+  assert((await mainCase.count()) === 1, "The featured demo card is missing");
+  assert(
+    (await mainCase.locator(".case-facts").textContent()).includes("多车型") &&
+      (await mainCase.locator(".case-facts").textContent()).includes("动力学响应对比") &&
+      (await mainCase.locator(".case-facts").textContent()).includes("整车动力学"),
+    "The featured demo metadata is incomplete",
+  );
+
+  const fullDemoButton = page.getByRole("button", { name: /观看完整演示/ });
+  assert((await fullDemoButton.count()) === 1, "The complete demo action is missing");
+  assert(
+    await fullDemoButton.evaluate((button) => button.tabIndex >= 0),
+    "The complete demo action is not keyboard focusable",
+  );
+
+  await fullDemoButton.focus();
+  assert(
+    await fullDemoButton.evaluate((button) => document.activeElement === button),
+    "The complete demo action cannot receive focus",
+  );
+  const focusOutline = await fullDemoButton.evaluate((button) => {
+    const styles = getComputedStyle(button);
     return { style: styles.outlineStyle, width: Number.parseFloat(styles.outlineWidth) };
   });
   assert(
     focusOutline.style !== "none" && focusOutline.width >= 2,
-    "Demo link does not have a clear focus indicator",
+    "The complete demo action does not have a clear focus indicator",
   );
 
-  const href = await demoLink.getAttribute("href");
-  assert(href === "/media/vehicle-comparison.mp4", `Unexpected demo video URL: ${href}`);
-  const response = await page.request.get(new URL(href, previewUrl).href);
-  assert(response.ok(), `Demo video is unavailable: HTTP ${response.status()}`);
+  await fullDemoButton.click();
+  const mainVideo = mainCase.locator("video.main-video");
+  await mainVideo.waitFor();
+  const source = await mainVideo.getAttribute("src");
+  assert(source === "/media/vehicle-comparison.mp4", `Unexpected featured video URL: ${source}`);
+  assert(await mainVideo.evaluate((video) => video.controls), "The featured video has no controls");
+
+  const response = await page.request.get(new URL(source, previewUrl).href);
+  assert(response.ok(), `Featured demo video is unavailable: HTTP ${response.status()}`);
   await response.dispose();
+
+  const caseButtons = demoSection.locator(".case-card");
+  assert((await caseButtons.count()) === 3, "Expected three supporting demo cases");
+  await page.getByRole("button", { name: "播放履带车动力学仿真" }).click();
+  const dialog = page.locator("dialog.case-dialog[open]");
+  await dialog.waitFor();
+  assert(await dialog.isVisible(), "The supporting case did not open in-page");
+  assert(
+    (await dialog.locator("video").getAttribute("src")) === "/media/tracked-vehicle.mp4",
+    "The supporting case opened the wrong video",
+  );
+  await page.screenshot({
+    path: path.join(outputDirectory, "echosim-case-dialog-desktop.png"),
+    fullPage: false,
+  });
+  await dialog.getByRole("button", { name: "关闭视频" }).click();
+  assert(!(await dialog.isVisible()), "The supporting case dialog did not close");
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator("#hero-title").waitFor();
+}
+
+async function assertTechnicalFlow(page) {
+  const flow = page.locator("details.adams-flow");
+  await flow.scrollIntoViewIfNeeded();
+  assert((await flow.count()) === 1, "The ADAMS workflow is missing");
+  await flow.locator("summary").click();
+  assert(await flow.evaluate((details) => details.open), "The ADAMS workflow did not expand");
+  assert(
+    (await flow.locator(".summary-action").textContent()).includes("收起流程"),
+    "The expanded ADAMS workflow still says it can be expanded",
+  );
+  assert((await flow.locator(".adams-flow-grid > li").count()) === 6, "Expected six ADAMS workflow steps");
+
+  const failedImages = await flow.locator("img").evaluateAll((images) =>
+    images
+      .filter((image) => !image.complete || image.naturalWidth === 0)
+      .map((image) => image.getAttribute("src")),
+  );
+  assert(failedImages.length === 0, `ADAMS workflow images failed to load: ${failedImages.join(", ")}`);
 }
 
 async function loadLazyImagesForScreenshot(page) {
   await page.evaluate(async () => {
+    document.querySelectorAll("details:not([open])").forEach((details) => {
+      details.dataset.qaOpened = "true";
+      details.open = true;
+    });
+
     const step = Math.max(Math.floor(window.innerHeight * 0.75), 300);
     const bottom = document.documentElement.scrollHeight - window.innerHeight;
     const previousScrollBehavior = document.documentElement.style.scrollBehavior;
@@ -117,6 +188,13 @@ async function loadLazyImagesForScreenshot(page) {
     unloadedImages.length === 0,
     `Lazy-loaded images failed to load: ${unloadedImages.join(", ")}`,
   );
+
+  await page.evaluate(() => {
+    document.querySelectorAll('details[data-qa-opened="true"]').forEach((details) => {
+      details.open = false;
+      delete details.dataset.qaOpened;
+    });
+  });
 }
 
 async function inspectPage(page, screenshotName) {
@@ -195,7 +273,8 @@ async function main() {
   try {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await inspectPage(desktop, "echosim-hero-desktop.png");
-    await assertDemoLink(desktop);
+    await assertDemoExperience(desktop);
+    await assertTechnicalFlow(desktop);
     await loadLazyImagesForScreenshot(desktop);
     await desktop.screenshot({
       path: path.join(outputDirectory, "echosim-homepage-desktop-full.png"),
@@ -247,7 +326,7 @@ async function main() {
     });
 
     console.log(
-      "Visual QA passed: responsive layout, internal anchors, demo link, main sections, carousel semantics, pointer-cancel recovery, loading skeleton, error state, and mobile menu.",
+      "Visual QA passed: responsive layout, internal anchors, in-page case playback, supporting case dialog, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
     );
   } finally {
     await browser.close();

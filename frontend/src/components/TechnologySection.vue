@@ -2,6 +2,58 @@
 import modelViewImage from "../assets/technology/adams-model-view.jpg";
 import modelWireframeImage from "../assets/technology/adams-model-wireframe.jpg";
 import validationImage from "../assets/technology/validation-curves.jpg";
+import adamsStep1 from "../assets/technology/adams-flow/step-1.jpg";
+import adamsStep2 from "../assets/technology/adams-flow/step-2.jpg";
+import adamsStep3 from "../assets/technology/adams-flow/step-3.jpg";
+import adamsStep4 from "../assets/technology/adams-flow/step-4.jpg";
+import adamsStep5 from "../assets/technology/adams-flow/step-5.jpg";
+import adamsStep6 from "../assets/technology/adams-flow/step-6.jpg";
+
+
+const adamsFlow = [
+  {
+    index: "01",
+    title: "导入文件",
+    description: "将已有车辆模型作为后续处理的起点。",
+    image: adamsStep1,
+    alt: "ADAMS 文件导入后的车辆模型界面",
+  },
+  {
+    index: "02",
+    title: "模型检查",
+    description: "检查模型结构、连接关系与关键部件。",
+    image: adamsStep2,
+    alt: "车辆线框模型检查界面",
+  },
+  {
+    index: "03",
+    title: "求解设置",
+    description: "确认求解对象并配置仿真条件。",
+    image: adamsStep3,
+    alt: "车辆底盘模型与求解设置界面",
+  },
+  {
+    index: "04",
+    title: "运行求解",
+    description: "执行计算并观察模型运行状态。",
+    image: adamsStep4,
+    alt: "车辆模型运行求解界面",
+  },
+  {
+    index: "05",
+    title: "结果对比",
+    description: "使用多组曲线检查结果变化与一致性。",
+    image: adamsStep5,
+    alt: "第一组仿真结果对比曲线",
+  },
+  {
+    index: "06",
+    title: "形成结论",
+    description: "结合工况与曲线完成工程判断。",
+    image: adamsStep6,
+    alt: "第二组仿真结果对比曲线",
+  },
+];
 </script>
 
 <template>
@@ -59,6 +111,36 @@ import validationImage from "../assets/technology/validation-curves.jpg";
           </article>
         </div>
       </div>
+
+      <details class="adams-flow">
+        <summary>
+          <span class="flow-summary-copy">
+            <small>TECHNICAL WORKFLOW</small>
+            <strong>查看 ADAMS 文件导入与求解的六步流程</strong>
+            <span>从模型导入到结果判断，以真实界面串联完整操作路径。</span>
+          </span>
+          <span class="summary-action" aria-hidden="true">
+            <span class="when-closed">展开流程</span>
+            <span class="when-open">收起流程</span>
+            <b>＋</b>
+          </span>
+        </summary>
+
+        <ol class="adams-flow-grid">
+          <li v-for="step in adamsFlow" :key="step.index">
+            <figure>
+              <img :src="step.image" :alt="step.alt" loading="lazy" />
+              <figcaption>
+                <span>{{ step.index }}</span>
+                <div>
+                  <strong>{{ step.title }}</strong>
+                  <p>{{ step.description }}</p>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+        </ol>
+      </details>
     </div>
   </section>
 </template>
@@ -210,9 +292,154 @@ import validationImage from "../assets/technology/validation-curves.jpg";
   object-fit: cover;
 }
 
+.adams-flow {
+  overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid #d7e3ed;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 9px 22px rgb(22 59 92 / 5%);
+}
+
+.adams-flow summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 21px 24px;
+  gap: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.adams-flow summary::-webkit-details-marker {
+  display: none;
+}
+
+.flow-summary-copy {
+  display: grid;
+  gap: 5px;
+}
+
+.flow-summary-copy small {
+  color: #1476ef;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.flow-summary-copy strong {
+  color: #123b65;
+  font-size: 17px;
+}
+
+.flow-summary-copy > span {
+  color: #758da5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.summary-action {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  color: #457091;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.summary-action b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #c8dae7;
+  border-radius: 50%;
+  color: #1476ef;
+  font-size: 18px;
+  font-weight: 400;
+  transition: transform 180ms ease;
+}
+
+.summary-action .when-open {
+  display: none;
+}
+
+.adams-flow[open] .summary-action .when-closed {
+  display: none;
+}
+
+.adams-flow[open] .summary-action .when-open {
+  display: inline;
+}
+
+.adams-flow[open] .summary-action b {
+  transform: rotate(45deg);
+}
+
+.adams-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0 24px 24px;
+  margin: 0;
+  gap: 14px;
+  list-style: none;
+}
+
+.adams-flow-grid li {
+  min-width: 0;
+}
+
+.adams-flow-grid figure {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #dce5ef;
+  border-radius: 5px;
+  background: #f8fafc;
+}
+
+.adams-flow-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+
+.adams-flow-grid figcaption {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  padding: 13px;
+  gap: 9px;
+}
+
+.adams-flow-grid figcaption > span {
+  color: #ff3b30;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.adams-flow-grid strong {
+  display: block;
+  color: #173c61;
+  font-size: 13px;
+}
+
+.adams-flow-grid p {
+  margin: 5px 0 0;
+  color: #748ba2;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
 @media (max-width: 900px) {
   .technology-grid {
     grid-template-columns: 1fr;
+  }
+
+  .adams-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -234,6 +461,20 @@ import validationImage from "../assets/technology/validation-curves.jpg";
 
   .technology-evidence {
     gap: 14px;
+  }
+
+  .adams-flow summary {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .summary-action > span {
+    display: none !important;
+  }
+
+  .adams-flow-grid {
+    grid-template-columns: 1fr;
+    padding: 0 18px 18px;
   }
 }
 </style>

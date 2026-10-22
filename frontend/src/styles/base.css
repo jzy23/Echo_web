@@ -23,7 +23,8 @@ body {
   background: #f5f8fb;
 }
 
-body.menu-open {
+body.menu-open,
+body.dialog-open {
   overflow: hidden;
 }
 
