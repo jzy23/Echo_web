@@ -78,13 +78,13 @@ async function assertDemoExperience(page) {
   const mainCase = demoSection.locator(".main-case");
   assert((await mainCase.count()) === 1, "The featured demo card is missing");
   assert(
-    (await mainCase.locator(".case-facts").textContent()).includes("多车型") &&
-      (await mainCase.locator(".case-facts").textContent()).includes("动力学响应对比") &&
-      (await mainCase.locator(".case-facts").textContent()).includes("整车动力学"),
+    (await mainCase.locator(".case-facts").textContent()).includes("12 款单车、带挂及多轴车型") &&
+      (await mainCase.locator(".case-facts").textContent()).includes("跨平台仿真结果一致性验证") &&
+      (await mainCase.locator(".case-facts").textContent()).includes("整车动力学模型对标"),
     "The featured demo metadata is incomplete",
   );
 
-  const fullDemoButton = page.getByRole("button", { name: /观看完整演示/ });
+  const fullDemoButton = page.getByRole("button", { name: /观看对比报告/ });
   assert((await fullDemoButton.count()) === 1, "The complete demo action is missing");
   assert(
     await fullDemoButton.evaluate((button) => button.tabIndex >= 0),
@@ -118,7 +118,7 @@ async function assertDemoExperience(page) {
 
   const caseButtons = demoSection.locator(".case-card");
   assert((await caseButtons.count()) === 3, "Expected three supporting demo cases");
-  await page.getByRole("button", { name: "播放履带车动力学仿真" }).click();
+  await page.getByRole("button", { name: "播放履带车崎岖地形动力学仿真" }).click();
   const dialog = page.locator("dialog.case-dialog[open]");
   await dialog.waitFor();
   assert(await dialog.isVisible(), "The supporting case did not open in-page");
@@ -144,7 +144,7 @@ async function assertTechnicalFlow(page) {
   await flow.locator("summary").click();
   assert(await flow.evaluate((details) => details.open), "The ADAMS workflow did not expand");
   assert(
-    (await flow.locator(".summary-action").textContent()).includes("收起流程"),
+    (await flow.locator(".summary-action").textContent()).includes("收起详情"),
     "The expanded ADAMS workflow still says it can be expanded",
   );
   assert((await flow.locator(".adams-flow-grid > li").count()) === 6, "Expected six ADAMS workflow steps");

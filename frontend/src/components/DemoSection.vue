@@ -2,6 +2,8 @@
 import { nextTick, onBeforeUnmount, ref } from "vue";
 
 import mainPoster from "../assets/applications/passenger-960.jpg";
+import embodiedRobotPoster from "../assets/cases/embodied-robot.jpg";
+import extraterrestrialPoster from "../assets/cases/extraterrestrial-vehicle.jpg";
 import trackedPoster from "../assets/cases/tracked-vehicle.jpg";
 import aircraftImage from "../assets/models/aircraft.jpg";
 import humanoidImage from "../assets/models/humanoid-robot.jpg";
@@ -16,26 +18,28 @@ const selectedCase = ref(null);
 
 const secondaryCases = [
   {
-    title: "履带车动力学仿真",
+    title: "履带车崎岖地形动力学仿真",
     object: "履带车辆",
-    target: "复杂地形运动验证",
+    target: "崎岖地形运动仿真与结果查看",
     type: "特种车辆动力学",
     video: "/media/tracked-vehicle.mp4",
     poster: trackedPoster,
   },
   {
-    title: "地外车动力学仿真",
-    object: "地外车辆",
-    target: "特殊工况运动验证",
-    type: "特种车辆动力学",
+    title: "火星车地形动力学仿真",
+    object: "六轮火星车",
+    target: "非结构地形运动仿真与结果查看",
+    type: "地外车辆动力学",
     video: "/media/extraterrestrial-vehicle.mp4",
+    poster: extraterrestrialPoster,
   },
   {
-    title: "具身机器人动力学仿真",
-    object: "具身机器人",
-    target: "多体系统运动验证",
-    type: "扩展能力案例",
+    title: "具身机器人联合仿真结果回放",
+    object: "人形机器人",
+    target: "控制算法与多体模型联合仿真",
+    type: "控制—多体联合仿真",
     video: "/media/embodied-robot.mp4",
+    poster: embodiedRobotPoster,
     extension: true,
   },
 ];
@@ -118,7 +122,7 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
             您的浏览器暂不支持视频播放。
           </video>
           <template v-else>
-            <img :src="mainPoster" alt="道路中的多车型动力学仿真场景" />
+            <img :src="mainPoster" alt="测试道路上的银色轿车" />
             <div class="main-media-shade" aria-hidden="true"></div>
             <button class="main-play-button" type="button" @click="playMainCase">
               <span class="large-play-icon" aria-hidden="true">▶</span>
@@ -131,29 +135,32 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
         <div class="main-case-content">
           <div class="main-case-heading">
             <span>FEATURED CASE</span>
-            <h3 id="main-case-title">车型对比分析</h3>
-            <p>在统一仿真环境中观察不同车型的动力学响应，为方案对比和工程判断提供直观依据。</p>
+            <h3 id="main-case-title">车型仿真结果对标验证</h3>
+            <p>
+              基于统一工况与通道映射，对比 EchoVehicle 与 CarSim、TruckSim
+              的整车动力学结果，通过响应曲线和最大归一化误差验证模型一致性。
+            </p>
           </div>
 
           <dl class="case-facts">
             <div>
               <dt>对象</dt>
-              <dd>多车型</dd>
+              <dd>12 款单车、带挂及多轴车型</dd>
             </div>
             <div>
               <dt>目标</dt>
-              <dd>动力学响应对比</dd>
+              <dd>跨平台仿真结果一致性验证</dd>
             </div>
             <div>
               <dt>类型</dt>
-              <dd>整车动力学</dd>
+              <dd>整车动力学模型对标</dd>
             </div>
           </dl>
 
           <button class="full-demo-button" type="button" @click="playMainCase">
             <span class="button-play-icon" aria-hidden="true">▶</span>
-            <span>观看完整演示</span>
-            <small>完整 5 分钟</small>
+            <span>观看对比报告</span>
+            <small>视频 5:00</small>
           </button>
         </div>
       </article>

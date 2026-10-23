@@ -120,8 +120,7 @@ const capabilities = [
   box-shadow: inset 0 1px 0 rgb(111 205 245 / 12%), 0 14px 32px rgb(2 14 31 / 18%);
 }
 
-.capability-card:nth-child(3)::before,
-.capability-card:nth-child(4)::before {
+.capability-card::before {
   position: absolute;
   z-index: 2;
   top: 0;

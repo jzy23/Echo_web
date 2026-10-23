@@ -17,7 +17,6 @@ SITE_CONFIG = {
         {"label": "关于我们", "href": "#about"},
     ],
     "contact": {
-        "phone": "15843080878",
         "email": "ruiyuzongheng@163.com",
     },
 }

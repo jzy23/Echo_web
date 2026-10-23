@@ -24,14 +24,6 @@ const footerNavigation = computed(() =>
           <p>与技术团队交流车型、工况、算法或验证需求，了解如何使用 EchoSim 建立工程仿真流程。</p>
         </div>
 
-        <div class="contact-actions">
-          <a class="primary-action" :href="`tel:${contact.phone}`">
-            <span>预约产品演示</span>
-            <svg aria-hidden="true" viewBox="0 0 20 20">
-              <path d="M4 10h12m-5-5 5 5-5 5" />
-            </svg>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -54,7 +46,6 @@ const footerNavigation = computed(() =>
 
         <address class="footer-contact">
           <span class="footer-label">联系我们</span>
-          <a :href="`tel:${contact.phone}`">{{ contact.phone }}</a>
           <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
         </address>
       </div>
@@ -112,12 +103,11 @@ const footerNavigation = computed(() =>
 
 .contact-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   width: min(100% - 48px, 1240px);
   min-height: 330px;
   margin-inline: auto;
-  gap: 64px;
 }
 
 .contact-copy {
@@ -152,44 +142,6 @@ h2 em {
   color: #aebfd2;
   font-size: 16px;
   line-height: 1.8;
-}
-
-.contact-actions {
-  display: grid;
-  align-items: center;
-  min-width: 180px;
-  gap: 16px;
-}
-
-.primary-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 22px;
-  gap: 14px;
-  border-radius: 6px;
-  background: #146bea;
-  box-shadow: 0 14px 32px rgb(0 60 150 / 28%);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 650;
-  text-decoration: none;
-  transition: background 180ms ease, transform 180ms ease;
-}
-
-.primary-action:hover,
-.primary-action:focus-visible {
-  background: #2183ff;
-  transform: translateY(-2px);
-}
-
-.primary-action svg {
-  width: 18px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .footer-main {
@@ -285,11 +237,6 @@ h2 em {
     gap: 30px;
   }
 
-  .contact-actions {
-    grid-template-columns: max-content max-content;
-    justify-content: start;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -316,14 +263,6 @@ h2 em {
 
   .contact-copy p {
     font-size: 14px;
-  }
-
-  .contact-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .primary-action {
-    justify-self: start;
   }
 
   .footer-grid {

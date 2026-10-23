@@ -10,6 +10,10 @@ class SiteConfigApiTests(SimpleTestCase):
         self.assertIn("brand", payload)
         self.assertIn("navigation", payload)
         self.assertIn("contact", payload)
+        self.assertEqual(
+            payload["contact"],
+            {"email": "ruiyuzongheng@163.com"},
+        )
 
     def test_expected_navigation_items_are_shown_in_footer(self):
         response = self.client.get("/api/site-config/")

@@ -13,45 +13,45 @@ import adamsStep6 from "../assets/technology/adams-flow/step-6.jpg";
 const adamsFlow = [
   {
     index: "01",
-    title: "导入文件",
-    description: "将已有车辆模型作为后续处理的起点。",
+    title: "导入结果",
+    description: "查看导入后的 ADAMS/Car 车辆模型与部件信息。",
     image: adamsStep1,
-    alt: "ADAMS 文件导入后的车辆模型界面",
+    alt: "导入后的 ADAMS/Car 简化车辆模型与部件信息",
   },
   {
     index: "02",
-    title: "模型检查",
-    description: "检查模型结构、连接关系与关键部件。",
+    title: "结构检查",
+    description: "检查导入模型的装配结构、部件来源与属性。",
     image: adamsStep2,
-    alt: "车辆线框模型检查界面",
+    alt: "工程工作台中的 ADAMS/Car 车辆线框模型与部件属性",
   },
   {
     index: "03",
-    title: "求解设置",
-    description: "确认求解对象并配置仿真条件。",
+    title: "详细模型重建",
+    description: "将导入模型重建为包含底盘、悬架与车轮部件的详细车辆模型。",
     image: adamsStep3,
-    alt: "车辆底盘模型与求解设置界面",
+    alt: "重建后的车辆底盘、悬架与车轮详细模型",
   },
   {
     index: "04",
-    title: "运行求解",
-    description: "执行计算并观察模型运行状态。",
+    title: "运行模型查看",
+    description: "在运行工作台中查看用于后续计算的车辆模型。",
     image: adamsStep4,
-    alt: "车辆模型运行求解界面",
+    alt: "运行工作台中的简化车辆模型",
   },
   {
     index: "05",
-    title: "结果对比",
-    description: "使用多组曲线检查结果变化与一致性。",
+    title: "单移线结果对比",
+    description: "对比 ADAMS/Car 与本地求解在单移线工况下的多通道响应。",
     image: adamsStep5,
-    alt: "第一组仿真结果对比曲线",
+    alt: "ADAMS/Car 与本地求解的单移线工况多通道对比曲线",
   },
   {
     index: "06",
-    title: "形成结论",
-    description: "结合工况与曲线完成工程判断。",
+    title: "中心区转向结果对比",
+    description: "对比相同输入回放下的转向、车速、横摆和侧向加速度等结果。",
     image: adamsStep6,
-    alt: "第二组仿真结果对比曲线",
+    alt: "ADAMS/Car 与本地求解的中心区转向工况多通道对比曲线",
   },
 ];
 </script>
@@ -61,53 +61,53 @@ const adamsFlow = [
     <div class="technology-inner section-inner">
       <header class="technology-heading">
         <span class="section-eyebrow">TECHNOLOGY</span>
-        <h2 id="technology-title" class="section-title">精度、效率与工程可用性</h2>
+        <h2 id="technology-title" class="section-title">模型导入、求解与结果对比</h2>
         <p class="section-description">
-          提供高精度的建模方法、高效稳定的求解器与开放的工程化能力，<br class="desktop-break" />
-          支持从模型开发到算法验证的完整流程，满足实际研发场景需求。
+          面向整车与底盘多体动力学，展示 ADAMS/Car 模型导入、模型重建、<br class="desktop-break" />
+          求解计算与多通道结果对比流程。
         </p>
       </header>
 
       <ul class="technology-topics" aria-label="技术能力主题">
-        <li>工程化建模环境</li>
-        <li>仿真结果与数据分析</li>
-        <li>与 ADAMS 的模型对接</li>
-        <li>MIL / SIL / HIL 验证链路</li>
+        <li>车辆模型导入与重建</li>
+        <li>整车与底盘多体动力学</li>
+        <li>ADAMS/Car 模型对接</li>
+        <li>求解结果与曲线对比</li>
       </ul>
 
       <div class="technology-grid">
         <article class="technology-feature">
           <div class="feature-image-wrap">
-            <img :src="modelViewImage" alt="车辆底盘多体动力学模型软件界面" />
+            <img :src="modelViewImage" alt="工程工作台中重建后的车辆底盘多体动力学模型" />
           </div>
-          <p>直观的工程化建模环境，支持整车与底盘多体动力学建模、参数化配置与结果查看。</p>
+          <p>在工程工作台中查看重建后的整车与底盘多体动力学模型，并衔接后续求解与结果分析。</p>
         </article>
 
         <div class="technology-evidence">
           <article class="evidence-card evidence-model">
             <div>
-              <h3>高精度的模型对接与求解能力</h3>
-              <p>支持与 ADAMS 等多体动力学软件中的模型对接，提供可靠的求解与复用基础。</p>
+              <h3>ADAMS/Car 模型导入与重建</h3>
+              <p>导入 ADAMS/Car 车辆模型，并在工程工作台中完成结构检查与详细模型重建。</p>
             </div>
             <div class="model-compare" aria-label="模型对接示意">
               <figure>
-                <img :src="modelWireframeImage" alt="导入的车辆线框模型" />
-                <figcaption>ADAMS 模型</figcaption>
+                <img :src="modelWireframeImage" alt="工程工作台中导入的 ADAMS/Car 车辆线框模型" />
+                <figcaption>导入的 ADAMS/Car 模型</figcaption>
               </figure>
               <span aria-hidden="true">›</span>
               <figure>
-                <img :src="modelViewImage" alt="EchoSim 车辆模型" />
-                <figcaption>EchoSim 仿真模型</figcaption>
+                <img :src="modelViewImage" alt="工程工作台中重建后的车辆仿真模型" />
+                <figcaption>重建后的车辆仿真模型</figcaption>
               </figure>
             </div>
           </article>
 
           <article class="evidence-card evidence-chart">
             <div>
-              <h3>仿真结果与工程验证</h3>
-              <p>提供可追溯的曲线与数据分析工具，支持多组结果对比和工程验证。</p>
+              <h3>求解结果一致性对比</h3>
+              <p>在相同输入工况下，对比 ADAMS/Car 与本地求解结果，通过多通道曲线和误差阈值检查结果一致性。</p>
             </div>
-            <img :src="validationImage" alt="仿真结果对比曲线" />
+            <img :src="validationImage" alt="ADAMS/Car 与本地求解结果的多通道对比曲线" />
           </article>
         </div>
       </div>
@@ -115,13 +115,13 @@ const adamsFlow = [
       <details class="adams-flow">
         <summary>
           <span class="flow-summary-copy">
-            <small>TECHNICAL WORKFLOW</small>
-            <strong>查看 ADAMS 文件导入与求解的六步流程</strong>
-            <span>从模型导入到结果判断，以真实界面串联完整操作路径。</span>
+            <small>TECHNICAL EVIDENCE</small>
+            <strong>查看 ADAMS/Car 模型导入、重建与结果对比</strong>
+            <span>通过真实界面展示模型导入、结构检查、详细模型重建、运行模型查看及两类结果一致性对比。</span>
           </span>
           <span class="summary-action" aria-hidden="true">
-            <span class="when-closed">展开流程</span>
-            <span class="when-open">收起流程</span>
+            <span class="when-closed">展开详情</span>
+            <span class="when-open">收起详情</span>
             <b>＋</b>
           </span>
         </summary>

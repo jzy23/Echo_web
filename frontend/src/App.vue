@@ -22,7 +22,6 @@ function isValidSiteConfig(value) {
       value?.brand?.company &&
       Array.isArray(value?.navigation) &&
       value.navigation.length > 0 &&
-      value?.contact?.phone &&
       value?.contact?.email,
   );
 }
