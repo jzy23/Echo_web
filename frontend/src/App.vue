@@ -22,7 +22,8 @@ function isValidSiteConfig(value) {
       value?.brand?.company &&
       Array.isArray(value?.navigation) &&
       value.navigation.length > 0 &&
-      value?.contact?.email,
+      value?.contact?.email &&
+      value?.contact?.phone,
   );
 }
 
@@ -58,7 +59,11 @@ onMounted(loadSiteConfig);
   />
 
   <div v-else id="top" class="site-shell">
-    <SiteHeader :brand="siteConfig.brand" :navigation="siteConfig.navigation" />
+    <SiteHeader
+      :brand="siteConfig.brand"
+      :contact="siteConfig.contact"
+      :navigation="siteConfig.navigation"
+    />
 
     <main class="page-stage">
       <HeroCarousel />

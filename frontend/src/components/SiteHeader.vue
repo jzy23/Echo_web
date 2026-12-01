@@ -6,10 +6,26 @@ import BrandMark from "./BrandMark.vue";
 
 defineProps({
   brand: { type: Object, required: true },
+  contact: { type: Object, required: true },
   navigation: { type: Array, required: true },
 });
 
 const menuOpen = ref(false);
+const contactDialog = ref(null);
+
+function openContactDialog() {
+  closeMenu();
+  contactDialog.value?.showModal();
+  document.body.classList.add("dialog-open");
+}
+
+function closeContactDialog() {
+  contactDialog.value?.close();
+}
+
+function handleContactDialogClosed() {
+  document.body.classList.remove("dialog-open");
+}
 
 function toggleMenu() {
   menuOpen.value = !menuOpen.value;
@@ -21,7 +37,10 @@ function closeMenu() {
   document.body.classList.remove("menu-open");
 }
 
-onBeforeUnmount(() => document.body.classList.remove("menu-open"));
+onBeforeUnmount(() => {
+  document.body.classList.remove("menu-open");
+  document.body.classList.remove("dialog-open");
+});
 </script>
 
 <template>
@@ -40,12 +59,17 @@ onBeforeUnmount(() => document.body.classList.remove("menu-open"));
         </a>
       </nav>
 
-      <a class="consult-button" href="#contact">
+      <button
+        class="consult-button"
+        type="button"
+        aria-label="联系咨询"
+        @click="openContactDialog"
+      >
         <span>联系咨询</span>
         <svg aria-hidden="true" viewBox="0 0 16 16">
           <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
         </svg>
-      </a>
+      </button>
 
       <button
         class="menu-button"
@@ -73,6 +97,23 @@ onBeforeUnmount(() => document.body.classList.remove("menu-open"));
         </a>
       </nav>
     </Transition>
+
+    <dialog
+      ref="contactDialog"
+      class="contact-dialog"
+      aria-labelledby="contact-dialog-title"
+      @click.self="closeContactDialog"
+      @close="handleContactDialogClosed"
+    >
+      <div class="contact-dialog-panel">
+        <div class="contact-dialog-heading">
+          <h2 id="contact-dialog-title">联系咨询</h2>
+          <button type="button" aria-label="关闭联系咨询" @click="closeContactDialog">×</button>
+        </div>
+        <p>邮箱：<a :href="`mailto:${contact.email}`">{{ contact.email }}</a></p>
+        <p>电话：<a :href="`tel:${contact.phone}`">{{ contact.phone }}</a></p>
+      </div>
+    </dialog>
   </header>
 </template>
 
@@ -149,7 +190,10 @@ onBeforeUnmount(() => document.body.classList.remove("menu-open"));
   gap: 8px;
   border: 1px solid #327fc4;
   border-radius: 6px;
+  background: transparent;
   color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
@@ -169,6 +213,69 @@ onBeforeUnmount(() => document.body.classList.remove("menu-open"));
   stroke: currentcolor;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.contact-dialog {
+  width: min(calc(100% - 32px), 420px);
+  max-width: none;
+  padding: 0;
+  border: 1px solid #315f87;
+  border-radius: 10px;
+  background: #071a33;
+  color: #ffffff;
+  box-shadow: 0 28px 90px rgb(0 7 18 / 62%);
+}
+
+.contact-dialog::backdrop {
+  background: rgb(1 8 18 / 72%);
+  backdrop-filter: blur(6px);
+}
+
+.contact-dialog-panel {
+  padding: 28px;
+}
+
+.contact-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.contact-dialog-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.contact-dialog-heading button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(130 183 220 / 34%);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.contact-dialog-panel p {
+  margin: 12px 0 0;
+  color: #bac8d7;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contact-dialog-panel a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.contact-dialog-panel a:hover,
+.contact-dialog-panel a:focus-visible {
+  color: #74cbe9;
+  text-decoration: underline;
 }
 
 .menu-button,

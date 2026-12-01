@@ -157,6 +157,46 @@ async function assertTechnicalFlow(page) {
   assert(failedImages.length === 0, `ADAMS workflow images failed to load: ${failedImages.join(", ")}`);
 }
 
+async function assertContactExperience(page, screenshotName) {
+  const consultButton = page.getByRole("button", { name: "联系咨询" });
+  assert(await consultButton.isVisible(), "The contact consultation button is missing");
+
+  await consultButton.click();
+  const dialog = page.locator("dialog.contact-dialog[open]");
+  await dialog.waitFor();
+  assert(await dialog.isVisible(), "The contact consultation dialog did not open");
+  assert(
+    (await dialog.locator('a[href="mailto:ruiyuzongheng@163.com"]').count()) === 1,
+    "The contact dialog email link is missing",
+  );
+  assert(
+    (await dialog.locator('a[href="tel:13844222412"]').count()) === 1,
+    "The contact dialog phone link is missing",
+  );
+  assert(
+    await page.locator("body.dialog-open").count(),
+    "The page did not lock while the contact dialog was open",
+  );
+  await page.screenshot({ path: path.join(outputDirectory, screenshotName), fullPage: false });
+
+  await dialog.getByRole("button", { name: "关闭联系咨询" }).click();
+  assert(!(await dialog.isVisible()), "The contact consultation dialog did not close");
+  await page.waitForFunction(() => !document.body.classList.contains("dialog-open"));
+  assert(
+    (await page.locator("body.dialog-open").count()) === 0,
+    "The page remained locked after closing the contact dialog",
+  );
+
+  const footerPhone = page.locator('.footer-contact a[href="tel:13844222412"]');
+  const icpLink = page.getByRole("link", { name: "吉ICP备2026012889号" });
+  assert((await footerPhone.count()) === 1, "The footer phone link is missing");
+  assert((await icpLink.count()) === 1, "The ICP record link is missing");
+  assert(
+    (await icpLink.getAttribute("href")) === "https://beian.miit.gov.cn/",
+    "The ICP record link does not target the MIIT filing system",
+  );
+}
+
 async function loadLazyImagesForScreenshot(page) {
   await page.evaluate(async () => {
     document.querySelectorAll("details:not([open])").forEach((details) => {
@@ -273,6 +313,7 @@ async function main() {
   try {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await inspectPage(desktop, "echosim-hero-desktop.png");
+    await assertContactExperience(desktop, "echo-web-contact-dialog-desktop.png");
     await assertDemoExperience(desktop);
     await assertTechnicalFlow(desktop);
     await loadLazyImagesForScreenshot(desktop);
@@ -287,6 +328,7 @@ async function main() {
       hasTouch: true,
     });
     await inspectPage(mobile, "echosim-hero-mobile.png");
+    await assertContactExperience(mobile, "echo-web-contact-dialog-mobile.png");
     await loadLazyImagesForScreenshot(mobile);
     await mobile.screenshot({
       path: path.join(outputDirectory, "echosim-homepage-mobile-full.png"),
@@ -326,7 +368,7 @@ async function main() {
     });
 
     console.log(
-      "Visual QA passed: responsive layout, internal anchors, in-page case playback, supporting case dialog, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
+      "Visual QA passed: responsive layout, contact dialog and filing link, internal anchors, in-page case playback, supporting case dialog, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
     );
   } finally {
     await browser.close();

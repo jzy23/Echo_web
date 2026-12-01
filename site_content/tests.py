@@ -12,7 +12,7 @@ class SiteConfigApiTests(SimpleTestCase):
         self.assertIn("contact", payload)
         self.assertEqual(
             payload["contact"],
-            {"email": "ruiyuzongheng@163.com"},
+            {"email": "ruiyuzongheng@163.com", "phone": "13844222412"},
         )
 
     def test_expected_navigation_items_are_shown_in_footer(self):

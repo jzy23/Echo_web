@@ -47,12 +47,16 @@ const footerNavigation = computed(() =>
         <address class="footer-contact">
           <span class="footer-label">联系我们</span>
           <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+          <a :href="`tel:${contact.phone}`">{{ contact.phone }}</a>
         </address>
       </div>
 
       <div class="footer-bottom">
         <span>© {{ currentYear }} {{ brand.company }}</span>
         <span>EchoSim 车辆仿真平台</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+          吉ICP备2026012889号
+        </a>
       </div>
     </div>
   </footer>
@@ -223,10 +227,24 @@ h2 em {
 .footer-bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
   padding: 20px 0 28px;
   border-top: 1px solid rgb(146 178 211 / 13%);
   color: #637d99;
   font-size: 11px;
+}
+
+.footer-bottom a {
+  color: #bac8d7;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom a:hover,
+.footer-bottom a:focus-visible {
+  color: #ffffff;
 }
 
 @media (max-width: 820px) {

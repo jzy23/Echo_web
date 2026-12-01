@@ -18,6 +18,7 @@ SITE_CONFIG = {
     ],
     "contact": {
         "email": "ruiyuzongheng@163.com",
+        "phone": "13844222412",
     },
 }
 
