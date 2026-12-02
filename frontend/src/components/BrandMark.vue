@@ -4,11 +4,12 @@ defineProps({
     type: Object,
     required: true,
   },
+  homeHref: { type: String, default: "#top" },
 });
 </script>
 
 <template>
-  <a class="brand-mark" href="#top" :aria-label="`${brand.name} 首页`">
+  <a class="brand-mark" :href="homeHref" :aria-label="`${brand.name} 首页`">
     <img src="/echosim-logo.png" :alt="`${brand.name} ${brand.tagline}`" />
   </a>
 </template>

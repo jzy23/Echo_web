@@ -15,6 +15,7 @@ SITE_CONFIG = {
         {"label": "案例演示", "href": "#demo", "showInFooter": True},
         {"label": "技术支持", "href": "#technology"},
         {"label": "关于我们", "href": "#about"},
+        {"label": "加入我们", "href": "/careers/"},
     ],
     "contact": {
         "email": "ruiyuzongheng@163.com",

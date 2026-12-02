@@ -1,8 +1,9 @@
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 import ApplicationsSection from "./components/ApplicationsSection.vue";
 import CapabilitiesSection from "./components/CapabilitiesSection.vue";
+import CareersPage from "./components/CareersPage.vue";
 import ContactFooter from "./components/ContactFooter.vue";
 import DemoSection from "./components/DemoSection.vue";
 import HeroCarousel from "./components/HeroCarousel.vue";
@@ -15,6 +16,12 @@ import WorkflowSection from "./components/WorkflowSection.vue";
 const siteConfig = ref(null);
 const configState = ref("loading");
 const configError = ref("");
+const isCareersPage = /^\/careers\/?$/.test(window.location.pathname);
+const navigation = computed(() => (siteConfig.value?.navigation ?? []).map((item) => ({
+  ...item,
+  href: isCareersPage && item.href.startsWith("#") ? `/${item.href}` : item.href,
+  active: item.label === (isCareersPage ? "加入我们" : "首页"),
+})));
 
 function isValidSiteConfig(value) {
   return Boolean(
@@ -47,7 +54,13 @@ async function loadSiteConfig() {
   }
 }
 
-onMounted(loadSiteConfig);
+onMounted(() => {
+  if (isCareersPage) {
+    document.title = "加入我们 | EchoSim 车辆仿真平台";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "查看吉林省睿语智软科技有限公司的招聘岗位与岗位要求，加入 EchoSim 团队。");
+  }
+  loadSiteConfig();
+});
 </script>
 
 <template>
@@ -62,10 +75,11 @@ onMounted(loadSiteConfig);
     <SiteHeader
       :brand="siteConfig.brand"
       :contact="siteConfig.contact"
-      :navigation="siteConfig.navigation"
+      :navigation="navigation"
+      :home-href="isCareersPage ? '/' : '#top'"
     />
 
-    <main class="page-stage">
+    <main v-if="!isCareersPage" class="page-stage">
       <HeroCarousel />
       <WorkflowSection />
       <CapabilitiesSection />
@@ -73,11 +87,13 @@ onMounted(loadSiteConfig);
       <DemoSection />
       <TechnologySection />
     </main>
+    <CareersPage v-else :email="siteConfig.contact.email" />
 
     <ContactFooter
       :brand="siteConfig.brand"
       :contact="siteConfig.contact"
-      :navigation="siteConfig.navigation"
+      :navigation="navigation"
+      :show-contact-cta="!isCareersPage"
     />
   </div>
 </template>

@@ -6,6 +6,7 @@ const props = defineProps({
   brand: { type: Object, required: true },
   contact: { type: Object, required: true },
   navigation: { type: Array, required: true },
+  showContactCta: { type: Boolean, default: true },
 });
 
 const currentYear = new Date().getFullYear();
@@ -16,7 +17,7 @@ const footerNavigation = computed(() =>
 
 <template>
   <footer id="contact" class="contact-footer">
-    <section class="contact-cta" aria-labelledby="contact-title">
+    <section v-if="showContactCta" class="contact-cta" aria-labelledby="contact-title">
       <div class="contact-inner">
         <div class="contact-copy">
           <span class="eyebrow">CONTACT · 技术咨询</span>

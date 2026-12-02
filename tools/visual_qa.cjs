@@ -339,6 +339,31 @@ async function main() {
     assert(await mobile.locator("#mobile-menu").isVisible(), "Mobile navigation did not open");
     await assertInternalAnchorsResolve(mobile);
 
+    for (const width of [1440, 1024, 390]) {
+      const careers = await browser.newPage({ viewport: { width, height: 900 } });
+      await careers.goto(new URL("/careers/", previewUrl).href, { waitUntil: "networkidle" });
+      await careers.locator("#careers-title").waitFor();
+      const jobTitles = await careers.locator(".position-item summary").allTextContents();
+      assert(jobTitles.length === 4, `Expected four positions at ${width}px`);
+      assert((await careers.locator(".work-icon").count()) === 3 && (await careers.locator(".work-number").count()) === 0, "Work icons did not replace numeric labels");
+      assert((await careers.locator(".positions-email a").textContent()).trim() === "ruiyuzongheng@163.com", "Application email is missing beside open positions");
+      assert(jobTitles[0].includes("软件研发人员") && jobTitles[3].includes("行政秘书"), "Job titles do not match the source document");
+      const activeLink = careers.locator(".desktop-nav a.active");
+      assert((await activeLink.count()) === 1 && (await activeLink.textContent()).trim() === "加入我们", "Careers navigation state is incorrect");
+      assert(!(await careers.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)), `Careers page overflows at ${width}px`);
+      const firstJob = careers.locator(".position-item").first();
+      await firstJob.locator("summary").click();
+      assert(await firstJob.evaluate((node) => node.open), "Job requirements did not expand");
+      assert((await firstJob.locator("li").count()) === 5, "Job requirements are incomplete");
+      assert((await firstJob.locator("a").getAttribute("href")).startsWith("mailto:ruiyuzongheng@163.com"), "Application email is incorrect");
+      assert(await careers.locator(".contact-cta").count() === 0, "Homepage contact banner appears on careers page");
+      assert((await careers.locator(".desktop-nav a").first().getAttribute("href")) === "/#top", "Home navigation does not return to the homepage");
+      await careers.evaluate(() => window.scrollTo(0, 0));
+      await careers.waitForTimeout(100);
+      await careers.screenshot({ path: path.join(outputDirectory, `echosim-careers-${width}.png`), fullPage: true });
+      await careers.close();
+    }
+
     const loadingPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await loadingPage.route("**/api/site-config/", async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 700));
@@ -368,7 +393,7 @@ async function main() {
     });
 
     console.log(
-      "Visual QA passed: responsive layout, contact dialog and filing link, internal anchors, in-page case playback, supporting case dialog, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
+      "Visual QA passed: homepage and careers responsive layouts, career positions and email, contact dialog and filing link, internal anchors, in-page case playback, supporting case dialog, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
     );
   } finally {
     await browser.close();

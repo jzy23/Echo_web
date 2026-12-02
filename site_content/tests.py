@@ -26,3 +26,9 @@ class SiteConfigApiTests(SimpleTestCase):
             footer_labels,
             ["EchoSim", "核心能力", "应用场景", "案例演示"],
         )
+
+    def test_careers_link_follows_about_in_navigation(self):
+        navigation = self.client.get("/api/site-config/").json()["navigation"]
+        labels = [item["label"] for item in navigation]
+        self.assertEqual(labels[-2:], ["关于我们", "加入我们"])
+        self.assertEqual(navigation[-1]["href"], "/careers/")

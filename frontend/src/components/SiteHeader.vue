@@ -8,6 +8,7 @@ defineProps({
   brand: { type: Object, required: true },
   contact: { type: Object, required: true },
   navigation: { type: Array, required: true },
+  homeHref: { type: String, default: "#top" },
 });
 
 const menuOpen = ref(false);
@@ -46,7 +47,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="header-inner">
-      <BrandMark :brand="brand" />
+      <BrandMark :brand="brand" :home-href="homeHref" />
 
       <nav class="desktop-nav" aria-label="主导航">
         <a
@@ -135,14 +136,14 @@ onBeforeUnmount(() => {
   width: min(100% - 48px, 1240px);
   min-height: 72px;
   margin-inline: auto;
-  gap: 34px;
+  gap: 22px;
 }
 
 .desktop-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 2.1vw, 34px);
+  gap: clamp(12px, 1.55vw, 24px);
 }
 
 .desktop-nav a {
@@ -285,15 +286,15 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1100px) {
   .desktop-nav {
-    gap: 18px;
+    gap: 12px;
   }
 
   .desktop-nav a {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .header-inner {
     grid-template-columns: auto 1fr auto;
     width: min(100% - 40px, 1240px);
