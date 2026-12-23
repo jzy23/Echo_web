@@ -26,6 +26,8 @@ pnpm dev
 
 生产部署面向阿里云 Windows Server，采用 Nginx + Waitress，详见 [`docs/deployment.md`](docs/deployment.md)。
 
+独立演示页：`http://127.0.0.1:5173/cases/`，包含车辆案例、EchoAgent 工程演示和全部 41 个 EchoMBDS-View 实例。首页保留主推荐视频与模型示例，通过“查看更多演示案例”进入。页面与媒体维护说明见 [`docs/cases.md`](docs/cases.md)。
+
 ## 目录
 
 - `frontend/src/components/`：可复用页面组件

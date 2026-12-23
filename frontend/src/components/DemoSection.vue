@@ -1,10 +1,7 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref } from "vue";
+import { nextTick, ref } from "vue";
 
 import mainPoster from "../assets/applications/passenger-960.jpg";
-import embodiedRobotPoster from "../assets/cases/embodied-robot.jpg";
-import extraterrestrialPoster from "../assets/cases/extraterrestrial-vehicle.jpg";
-import trackedPoster from "../assets/cases/tracked-vehicle.jpg";
 import aircraftImage from "../assets/models/aircraft.jpg";
 import humanoidImage from "../assets/models/humanoid-robot.jpg";
 import robotDogImage from "../assets/models/robot-dog.jpg";
@@ -13,36 +10,6 @@ import trackedVariantImage from "../assets/models/tracked-vehicle-variant.jpg";
 
 const mainVideo = ref(null);
 const mainPlaying = ref(false);
-const caseDialog = ref(null);
-const selectedCase = ref(null);
-
-const secondaryCases = [
-  {
-    title: "履带车崎岖地形动力学仿真",
-    object: "履带车辆",
-    target: "崎岖地形运动仿真与结果查看",
-    type: "特种车辆动力学",
-    video: "/media/tracked-vehicle.mp4",
-    poster: trackedPoster,
-  },
-  {
-    title: "火星车地形动力学仿真",
-    object: "六轮火星车",
-    target: "非结构地形运动仿真与结果查看",
-    type: "地外车辆动力学",
-    video: "/media/extraterrestrial-vehicle.mp4",
-    poster: extraterrestrialPoster,
-  },
-  {
-    title: "具身机器人联合仿真结果回放",
-    object: "人形机器人",
-    target: "控制算法与多体模型联合仿真",
-    type: "控制—多体联合仿真",
-    video: "/media/embodied-robot.mp4",
-    poster: embodiedRobotPoster,
-    extension: true,
-  },
-];
 
 const modelExamples = [
   {
@@ -77,23 +44,6 @@ async function playMainCase() {
   mainVideo.value?.play().catch(() => undefined);
 }
 
-async function openCase(caseItem) {
-  selectedCase.value = caseItem;
-  await nextTick();
-  caseDialog.value?.showModal();
-  document.body.classList.add("dialog-open");
-}
-
-function closeCase() {
-  caseDialog.value?.close();
-}
-
-function handleDialogClosed() {
-  selectedCase.value = null;
-  document.body.classList.remove("dialog-open");
-}
-
-onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
 </script>
 
 <template>
@@ -166,49 +116,8 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
       </article>
 
       <div class="secondary-heading">
-        <div>
-          <span>MORE CASES</span>
-          <h3>更多仿真案例</h3>
-        </div>
-        <p>点击卡片，在当前页面内观看完整案例。</p>
-      </div>
-
-      <div class="case-grid">
-        <button
-          v-for="caseItem in secondaryCases"
-          :key="caseItem.title"
-          class="case-card"
-          :class="{ 'extension-case': caseItem.extension }"
-          type="button"
-          :aria-label="`播放${caseItem.title}`"
-          @click="openCase(caseItem)"
-        >
-          <span class="case-preview">
-            <img
-              v-if="caseItem.poster"
-              :src="caseItem.poster"
-              :alt="`${caseItem.title}封面`"
-              loading="lazy"
-            />
-            <video
-              v-else
-              :src="caseItem.video"
-              muted
-              playsinline
-              preload="metadata"
-              aria-hidden="true"
-            ></video>
-            <span class="case-preview-shade" aria-hidden="true"></span>
-            <span class="case-play-icon" aria-hidden="true">▶</span>
-            <span v-if="caseItem.extension" class="extension-badge">扩展能力</span>
-          </span>
-          <span class="case-body">
-            <strong>{{ caseItem.title }}</strong>
-            <span class="case-meta"><b>对象</b>{{ caseItem.object }}</span>
-            <span class="case-meta"><b>目标</b>{{ caseItem.target }}</span>
-            <span class="case-meta"><b>类型</b>{{ caseItem.type }}</span>
-          </span>
-        </button>
+        <div><span>MORE CASES</span><h3>更多演示案例</h3></div>
+        <a class="full-demo-button" href="/cases/">查看更多演示案例 <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="model-gallery" aria-labelledby="model-gallery-title">
@@ -229,31 +138,7 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
       </div>
     </div>
 
-    <dialog
-      ref="caseDialog"
-      class="case-dialog"
-      aria-labelledby="case-dialog-title"
-      @click.self="closeCase"
-      @close="handleDialogClosed"
-    >
-      <div v-if="selectedCase" class="dialog-panel">
-        <header>
-          <div>
-            <span>{{ selectedCase.type }}</span>
-            <h3 id="case-dialog-title">{{ selectedCase.title }}</h3>
-          </div>
-          <button type="button" aria-label="关闭视频" @click="closeCase">×</button>
-        </header>
-        <video :src="selectedCase.video" :poster="selectedCase.poster" controls autoplay playsinline>
-          您的浏览器暂不支持视频播放。
-        </video>
-        <dl class="dialog-facts">
-          <div><dt>对象</dt><dd>{{ selectedCase.object }}</dd></div>
-          <div><dt>验证目标</dt><dd>{{ selectedCase.target }}</dd></div>
-          <div><dt>仿真类型</dt><dd>{{ selectedCase.type }}</dd></div>
-        </dl>
-      </div>
-    </dialog>
+
   </section>
 </template>
 
@@ -410,30 +295,26 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
   line-height: 1.75;
 }
 
-.case-facts,
-.dialog-facts {
+.case-facts {
   display: grid;
   padding: 0;
   margin: 26px 0 0;
   gap: 0;
 }
 
-.case-facts div,
-.dialog-facts div {
+.case-facts div {
   display: grid;
   grid-template-columns: 52px 1fr;
   padding: 10px 0;
   border-top: 1px solid rgb(129 176 213 / 18%);
 }
 
-.case-facts dt,
-.dialog-facts dt {
+.case-facts dt {
   color: #6f8eab;
   font-size: 11px;
 }
 
-.case-facts dd,
-.dialog-facts dd {
+.case-facts dd {
   margin: 0;
   color: #e8f3fc;
   font-size: 12px;
@@ -506,116 +387,6 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
   line-height: 1.65;
 }
 
-.case-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 20px;
-  gap: 14px;
-}
-
-.case-card {
-  min-width: 0;
-  overflow: hidden;
-  padding: 0;
-  border: 1px solid rgb(117 169 207 / 20%);
-  border-radius: 7px;
-  background: #0b2b50;
-  color: #ffffff;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-  transition: border-color 180ms ease, transform 180ms ease;
-}
-
-.case-card:hover,
-.case-card:focus-visible {
-  border-color: #43bde9;
-  transform: translateY(-4px);
-}
-
-.case-preview {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 48% 48%, rgb(21 104 172 / 48%), transparent 35%),
-    #06182f;
-}
-
-.case-preview img,
-.case-preview video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.78) brightness(0.8);
-}
-
-.case-preview-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgb(2 13 28 / 64%));
-}
-
-.case-play-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  padding-left: 3px;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 50%;
-  background: rgb(5 27 53 / 58%);
-  font-size: 11px;
-  transform: translate(-50%, -50%);
-}
-
-.extension-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 5px 8px;
-  border: 1px solid rgb(111 202 237 / 34%);
-  border-radius: 999px;
-  background: rgb(5 31 59 / 76%);
-  color: #8cdbf5;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.case-body {
-  display: grid;
-  padding: 18px;
-  gap: 7px;
-}
-
-.case-body > strong {
-  margin-bottom: 6px;
-  font-size: 16px;
-  letter-spacing: -0.025em;
-}
-
-.case-meta {
-  display: grid;
-  grid-template-columns: 38px 1fr;
-  color: #9fb5ca;
-  font-size: 10px;
-  line-height: 1.45;
-}
-
-.case-meta b {
-  color: #6e90ad;
-  font-weight: 500;
-}
-
-.extension-case {
-  background: #0a2747;
-}
-
 .model-gallery {
   display: grid;
   grid-template-columns: minmax(190px, 0.48fr) minmax(0, 1.52fr);
@@ -669,76 +440,6 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
   font-size: 9px;
 }
 
-.case-dialog {
-  width: min(calc(100% - 40px), 980px);
-  max-width: none;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid #315f87;
-  border-radius: 9px;
-  background: #06182f;
-  color: #ffffff;
-  box-shadow: 0 28px 90px rgb(0 7 18 / 62%);
-}
-
-.case-dialog::backdrop {
-  background: rgb(1 8 18 / 82%);
-  backdrop-filter: blur(8px);
-}
-
-.dialog-panel header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 20px;
-  gap: 20px;
-}
-
-.dialog-panel header span {
-  color: #63c7ec;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.dialog-panel header h3 {
-  margin: 5px 0 0;
-  font-size: 20px;
-}
-
-.dialog-panel header button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgb(130 183 220 / 34%);
-  border-radius: 50%;
-  background: transparent;
-  color: #ffffff;
-  cursor: pointer;
-  font-size: 25px;
-  font-weight: 300;
-  line-height: 1;
-}
-
-.dialog-panel video {
-  display: block;
-  width: 100%;
-  max-height: 68vh;
-  aspect-ratio: 16 / 9;
-  background: #000814;
-}
-
-.dialog-facts {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 4px 20px 18px;
-  margin-top: 0;
-  gap: 16px;
-}
-
-.dialog-facts div {
-  grid-template-columns: 1fr;
-  gap: 5px;
-}
-
 @media (max-width: 980px) {
   .main-case {
     grid-template-columns: 1fr;
@@ -752,13 +453,7 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
     margin-top: 24px;
   }
 
-  .case-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .extension-case {
-    grid-column: 1 / -1;
-  }
 
   .model-gallery {
     grid-template-columns: 1fr;
@@ -786,17 +481,8 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
     gap: 8px;
   }
 
-  .case-grid {
-    grid-template-columns: 1fr;
-  }
 
-  .extension-case {
-    grid-column: auto;
-  }
 
-  .case-preview {
-    aspect-ratio: 1.75;
-  }
 
   .model-gallery {
     padding: 20px;
@@ -806,13 +492,6 @@ onBeforeUnmount(() => document.body.classList.remove("dialog-open"));
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dialog-panel header {
-    padding: 14px 16px;
-  }
 
-  .dialog-facts {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
 }
 </style>

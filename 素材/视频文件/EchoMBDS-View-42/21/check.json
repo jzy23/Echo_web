@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 18,
+  "meshes": 18,
+  "checks": 2718,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 1.7383228965023078e-07,
+  "scaled_error": 1.0829537730180936e-07,
+  "max_matrix_entry_error": 3.421943591819243e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 22,
+  "name": "FrontSuspension",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 14821
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 199,
+  "progress": 42,
+  "sha256": "46ca143cff797c15314f2eb7019ddfbc0a626a1f562ad72b30e797b23953e0ce",
+  "input_sha256": "8eea6064fd8134d323777c84f901841c7f87195ae7c234d5a730c805d9378933",
+  "id": "22",
+  "zh": "汽车前悬架",
+  "warning": "",
+  "jump": 21.321,
+  "session_start_s": 524.72,
+  "session_length_s": 28.36,
+  "motion_start_s": 126.84,
+  "motion_length_s": 6.04,
+  "project": "FrontSuspension.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

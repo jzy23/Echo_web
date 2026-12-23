@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 6,
+  "meshes": 6,
+  "checks": 906,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 1.7704871713476092e-07,
+  "scaled_error": 8.938230313150159e-08,
+  "max_matrix_entry_error": 3.244773932320477e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 9,
+  "name": "Crank-rocker four-bar linkage Simulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 2794
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 168,
+  "progress": 11,
+  "sha256": "799db91eb8fd7c99e890a6b760da1f53f77bd73bbd9d4ae7ff9f840088a3652a",
+  "input_sha256": "db3959bb66d489c6a81a986513c80d342052ecb3e616389b4b2cbe68555103cb",
+  "id": "09",
+  "zh": "曲柄摇杆四连杆",
+  "warning": "",
+  "jump": 9.294,
+  "session_start_s": 235.92,
+  "session_length_s": 16.32,
+  "motion_start_s": 48.32,
+  "motion_length_s": 6.04,
+  "project": "Crank-rocker four-bar linkage Simulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

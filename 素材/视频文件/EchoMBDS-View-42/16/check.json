@@ -1,0 +1,76 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 4,
+  "meshes": 4,
+  "checks": 604,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 3.4880701516290983e-07,
+  "scaled_error": 1.4380209884739968e-07,
+  "max_matrix_entry_error": 3.7832589402583827e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {
+    "joint_1": 5.815852873680767e-17,
+    "joint_3": 3.179800655392251e-17,
+    "joint_5": 1.8142937254068156e-09,
+    "joint_6": 9.831555821684365e-17
+  },
+  "view_joint_gaps_m": {
+    "joint_1": 1.5264283996585624e-07,
+    "joint_3": 4.2123035622680746e-07,
+    "joint_5": 2.493860419905685e-07,
+    "joint_6": 3.4543124683042624e-07
+  },
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 17,
+  "name": "DoublePendulumSimulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 4302
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 163,
+  "progress": 6,
+  "sha256": "fd07994042e8797faed3d956f13dceed68522cf218cf3773cfd41310439f3350",
+  "input_sha256": "0407a4fd311e00c540d79a418b91d0d68e0a8d98e63b7363dc05a9515be11b23",
+  "id": "17",
+  "zh": "刚性双摆",
+  "warning": "",
+  "jump": 10.802,
+  "session_start_s": 412.8,
+  "session_length_s": 17.84,
+  "motion_start_s": 96.64,
+  "motion_length_s": 6.04,
+  "project": "DoublePendulumSimulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

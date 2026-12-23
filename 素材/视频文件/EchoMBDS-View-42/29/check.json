@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 7,
+  "meshes": 7,
+  "checks": 1057,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 3.1396786431583315e-07,
+  "scaled_error": 8.567582977290775e-08,
+  "max_matrix_entry_error": 2.828715369718182e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 30,
+  "name": "Simulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 5714
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 179,
+  "progress": 22,
+  "sha256": "a77e4f0ef259aaef5b4f7037bc2eeb64951b40122cb8f3dcb53e2cfb32eabf3f",
+  "input_sha256": "763d941ed66030488d8300fb633ca638288e354fbe0237161626293ef79b7dd5",
+  "id": "30",
+  "zh": "曲柄滑块与齿轮",
+  "warning": "",
+  "jump": 12.214,
+  "session_start_s": 809.12,
+  "session_length_s": 19.24,
+  "motion_start_s": 175.16,
+  "motion_length_s": 6.04,
+  "project": "Simulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

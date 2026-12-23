@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 12,
+  "meshes": 10,
+  "checks": 1510,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 1.3778261397296283e-07,
+  "scaled_error": 7.605734831047841e-08,
+  "max_matrix_entry_error": 2.8258059692198856e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 18,
+  "name": "SchmidtCoupling",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 13003
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 199,
+  "progress": 42,
+  "sha256": "06397e742673cc6acf64d1312221bc3ce31968652bdb8456c0a902c02c307b11",
+  "input_sha256": "b1d9efca4071cb82ebe8d60ac7ba8a3494dde88c638cc7152851616468d2077e",
+  "id": "18",
+  "zh": "施密特联轴器",
+  "warning": "",
+  "jump": 19.503,
+  "session_start_s": 430.64,
+  "session_length_s": 26.56,
+  "motion_start_s": 102.68,
+  "motion_length_s": 6.04,
+  "project": "SchmidtCoupling.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

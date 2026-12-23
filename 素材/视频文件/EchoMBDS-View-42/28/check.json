@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 2,
+  "meshes": 2,
+  "checks": 302,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 5.1307810230428204e-08,
+  "scaled_error": 5.1307810230428204e-08,
+  "max_matrix_entry_error": 2.824344607077478e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 29,
+  "name": "DriveHingeSimulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 1841
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 161,
+  "progress": 4,
+  "sha256": "10c73cec6d6c13455150f667caec31204ce26290dc096dfc10850652d52f9b7c",
+  "input_sha256": "ec81a17e4f3f9fc9faf5dd6bd6a1b192724dbc2adf4a1fc199bbf70633d4554a",
+  "id": "29",
+  "zh": "驱动铰链",
+  "warning": "",
+  "jump": 8.341,
+  "session_start_s": 793.72,
+  "session_length_s": 15.4,
+  "motion_start_s": 169.12,
+  "motion_length_s": 6.04,
+  "project": "DriveHingeSimulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

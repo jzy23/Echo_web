@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 4,
+  "meshes": 4,
+  "checks": 604,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 1.916147054642959e-06,
+  "scaled_error": 9.747756396478676e-08,
+  "max_matrix_entry_error": 3.881158171514798e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 8,
+  "name": "GyroscopicPrecessionSimulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 3127
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 168,
+  "progress": 11,
+  "sha256": "703fd1e762479bbf13efda7deee0d2862444f626700dd5f6b7684f97e8aaca2c",
+  "input_sha256": "4bbd84ba8fea87934297bae3d92ca491192fe58104f7bb837ddb5f6b7aa9393a",
+  "id": "08",
+  "zh": "陀螺进动",
+  "warning": "",
+  "jump": 9.627,
+  "session_start_s": 219.24,
+  "session_length_s": 16.68,
+  "motion_start_s": 42.28,
+  "motion_length_s": 6.04,
+  "project": "GyroscopicPrecessionSimulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

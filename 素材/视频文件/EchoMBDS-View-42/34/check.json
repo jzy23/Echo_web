@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 43,
+  "meshes": 40,
+  "checks": 5587,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 1.4985563208215987e-07,
+  "scaled_error": 1.1595043569201612e-07,
+  "max_matrix_entry_error": 3.1198416505784365e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 35,
+  "name": "hand",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 11179
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 179,
+  "progress": 22,
+  "sha256": "0a12af93431899b07bfd5411dd9628606d96c0e55542fd374fecb7c5776def73",
+  "input_sha256": "bbd8c9c038a65ff1763cc3c1ea7b66d87a4863c72e0dfa1981df7e59695a799e",
+  "id": "35",
+  "zh": "仿生手",
+  "warning": "",
+  "jump": 17.679,
+  "session_start_s": 895.72,
+  "session_length_s": 24.72,
+  "motion_start_s": 205.36,
+  "motion_length_s": 6.04,
+  "project": "hand.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

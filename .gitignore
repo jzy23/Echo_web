@@ -10,3 +10,6 @@ artifacts/
 .vscode/
 *.log
 
+# 本地原始合集超过 GitHub 单文件大小限制；逐例原始素材与网页副本仍入库。
+素材/视频文件/EchoMBDS-View-42/All-41.mp4
+

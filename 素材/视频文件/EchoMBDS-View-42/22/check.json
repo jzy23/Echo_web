@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 8,
+  "meshes": 6,
+  "checks": 906,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 8.727161604493716e-08,
+  "scaled_error": 8.472972666900396e-08,
+  "max_matrix_entry_error": 2.9810982371536454e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 23,
+  "name": "CamFollower",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 19059
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 205,
+  "progress": 48,
+  "sha256": "9daf426d5a3430c385d3ef9d0b73ce049b5a55dd05172ec17fc444c0e238a0b2",
+  "input_sha256": "db46d30ac41ce3ffebcb3ed220664db76b753a38ca6c1640bbccc8bef0fec0ed",
+  "id": "23",
+  "zh": "凸轮从动件",
+  "warning": "",
+  "jump": 25.559,
+  "session_start_s": 553.08,
+  "session_length_s": 32.6,
+  "motion_start_s": 132.88,
+  "motion_length_s": 6.04,
+  "project": "CamFollower.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

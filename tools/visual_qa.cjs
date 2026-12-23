@@ -116,22 +116,9 @@ async function assertDemoExperience(page) {
   assert(response.ok(), `Featured demo video is unavailable: HTTP ${response.status()}`);
   await response.dispose();
 
-  const caseButtons = demoSection.locator(".case-card");
-  assert((await caseButtons.count()) === 3, "Expected three supporting demo cases");
-  await page.getByRole("button", { name: "播放履带车崎岖地形动力学仿真" }).click();
-  const dialog = page.locator("dialog.case-dialog[open]");
-  await dialog.waitFor();
-  assert(await dialog.isVisible(), "The supporting case did not open in-page");
-  assert(
-    (await dialog.locator("video").getAttribute("src")) === "/media/tracked-vehicle.mp4",
-    "The supporting case opened the wrong video",
-  );
-  await page.screenshot({
-    path: path.join(outputDirectory, "echosim-case-dialog-desktop.png"),
-    fullPage: false,
-  });
-  await dialog.getByRole("button", { name: "关闭视频" }).click();
-  assert(!(await dialog.isVisible()), "The supporting case dialog did not close");
+  assert((await demoSection.locator(".case-card").count()) === 0, "Supporting cases should be on the independent cases page");
+  assert((await demoSection.getByRole("link", { name: /查看更多演示案例/ }).getAttribute("href")) === "/cases/", "Cases entry is missing");
+  assert((await demoSection.locator(".model-grid figure").count()) === 4, "Homepage model examples are incomplete");
 
   await page.reload({ waitUntil: "networkidle" });
   await page.locator("#hero-title").waitFor();
@@ -326,6 +313,9 @@ async function main() {
       path: path.join(outputDirectory, "echosim-homepage-desktop-full.png"),
       fullPage: true,
     });
+    await desktop.locator('.desktop-nav').getByRole('link', { name: '案例演示', exact: true }).click();
+    await desktop.locator('.cases-hero h1').waitFor();
+    assert(new URL(desktop.url()).pathname === '/cases/', 'Desktop cases navigation did not open the cases page');
 
     const mobile = await browser.newPage({
       viewport: { width: 390, height: 844 },
@@ -343,6 +333,10 @@ async function main() {
     await mobile.getByRole("button", { name: "打开导航菜单" }).click();
     assert(await mobile.locator("#mobile-menu").isVisible(), "Mobile navigation did not open");
     await assertInternalAnchorsResolve(mobile);
+
+    await mobile.locator('#mobile-menu').getByRole('link', { name: /案例演示/ }).click();
+    await mobile.locator('.cases-hero h1').waitFor();
+    assert(new URL(mobile.url()).pathname === '/cases/', 'Mobile cases navigation did not open the cases page');
 
     for (const width of [1440, 1024, 390]) {
       const careers = await browser.newPage({ viewport: { width, height: 900 } });
@@ -398,7 +392,7 @@ async function main() {
     });
 
     console.log(
-      "Visual QA passed: homepage and careers responsive layouts, career positions and email, contact dialog and filing link, internal anchors, in-page case playback, supporting case dialog, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
+      "Visual QA passed: homepage and careers responsive layouts, career positions and email, contact dialog and filing link, internal anchors, featured case playback, independent cases entry, ADAMS workflow, model gallery, carousel semantics, loading and error states, and mobile menu.",
     );
   } finally {
     await browser.close();

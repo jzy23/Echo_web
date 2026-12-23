@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 6000,
+  "history": 6001,
+  "tracks": 6,
+  "meshes": 6,
+  "checks": 906,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 3.6950033978949096e-07,
+  "scaled_error": 1.5075955009745822e-07,
+  "max_matrix_entry_error": 2.0793129651419662e-07,
+  "max_sample_lag_s": 0.0009999999999998899,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 15,
+  "name": "SCARAinversekinematics",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 21455
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 210,
+  "progress": 53,
+  "sha256": "c2d1c77684514d3842e6378fa0df38a5a4539b5c394030c3187f7c333b06b811",
+  "input_sha256": "767bf8a79efa0c8b7d9e9292cae28027719684481d6f14395dcf9b257b1e902f",
+  "id": "15",
+  "zh": "SCARA 机器人逆运动学",
+  "warning": "",
+  "jump": 27.955,
+  "session_start_s": 356.8,
+  "session_length_s": 35.0,
+  "motion_start_s": 84.56,
+  "motion_length_s": 6.04,
+  "project": "SCARAinversekinematics.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

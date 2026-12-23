@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 6,
+  "meshes": 6,
+  "checks": 906,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 3.039734665490997e-07,
+  "scaled_error": 1.2290663604805658e-07,
+  "max_matrix_entry_error": 3.100265753008813e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 14,
+  "name": "CarSuspension",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 1812
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 161,
+  "progress": 4,
+  "sha256": "c39e34e2e05c3f17828b6497c4a267333f3ff9060458f570b0f7828f690cef9d",
+  "input_sha256": "90f9ed82e883c6c99d9191ac7f675f591f4ce90c0e7fba978b379a4b8aa3445a",
+  "id": "14",
+  "zh": "双横臂悬架",
+  "warning": "",
+  "jump": 8.312,
+  "session_start_s": 341.44,
+  "session_length_s": 15.36,
+  "motion_start_s": 78.52,
+  "motion_length_s": 6.04,
+  "project": "CarSuspension.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

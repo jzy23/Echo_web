@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 11,
+  "meshes": 10,
+  "checks": 1510,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 2.0817205066528116e-07,
+  "scaled_error": 9.190809779267463e-08,
+  "max_matrix_entry_error": 2.7098801466673983e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 19,
+  "name": "RowingMachine",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 4295
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 167,
+  "progress": 10,
+  "sha256": "4b4a619f4afc1186445357478c61e6e7977691ceab56981059558d72cd8dbc38",
+  "input_sha256": "281307bed033280145e59d315a0476071941966a4f96814afe3aad689ba8296a",
+  "id": "19",
+  "zh": "划船机",
+  "warning": "",
+  "jump": 10.795,
+  "session_start_s": 457.2,
+  "session_length_s": 17.84,
+  "motion_start_s": 108.72,
+  "motion_length_s": 6.04,
+  "project": "RowingMachine.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

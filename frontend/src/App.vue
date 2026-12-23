@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from "vue";
 
 import ApplicationsSection from "./components/ApplicationsSection.vue";
 import CapabilitiesSection from "./components/CapabilitiesSection.vue";
+import CasesPage from "./components/CasesPage.vue";
 import CareersPage from "./components/CareersPage.vue";
 import ContactFooter from "./components/ContactFooter.vue";
 import DemoSection from "./components/DemoSection.vue";
@@ -17,10 +18,12 @@ const siteConfig = ref(null);
 const configState = ref("loading");
 const configError = ref("");
 const isCareersPage = /^\/careers\/?$/.test(window.location.pathname);
+const isCasesPage = /^\/cases\/?$/.test(window.location.pathname);
+const isInnerPage = isCareersPage || isCasesPage;
 const navigation = computed(() => (siteConfig.value?.navigation ?? []).map((item) => ({
   ...item,
-  href: isCareersPage && item.href.startsWith("#") ? `/${item.href}` : item.href,
-  active: item.label === (isCareersPage ? "加入我们" : "首页"),
+  href: isInnerPage && item.href.startsWith("#") ? `/${item.href}` : item.href,
+  active: item.label === (isCareersPage ? "加入我们" : isCasesPage ? "案例演示" : "首页"),
 })));
 
 function isValidSiteConfig(value) {
@@ -55,6 +58,10 @@ async function loadSiteConfig() {
 }
 
 onMounted(() => {
+  if (isCasesPage) {
+    document.title = "更多演示案例 | EchoSim 车辆仿真平台";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "浏览车辆动力学、EchoAgent 工程演示与 41 个 EchoMBDS-View / FreeCAD 操作录屏和运动回放实例。");
+  }
   if (isCareersPage) {
     document.title = "加入我们 | EchoSim 车辆仿真平台";
     document.querySelector('meta[name="description"]')?.setAttribute("content", "查看吉林省睿语智软科技有限公司的招聘岗位与岗位要求，加入 EchoSim 团队。");
@@ -76,10 +83,11 @@ onMounted(() => {
       :brand="siteConfig.brand"
       :contact="siteConfig.contact"
       :navigation="navigation"
-      :home-href="isCareersPage ? '/' : '#top'"
+      :home-href="isInnerPage ? '/' : '#top'"
     />
 
-    <main v-if="!isCareersPage" class="page-stage">
+    <CasesPage v-if="isCasesPage" />
+    <main v-else-if="!isCareersPage" class="page-stage">
       <HeroCarousel />
       <WorkflowSection />
       <CapabilitiesSection />

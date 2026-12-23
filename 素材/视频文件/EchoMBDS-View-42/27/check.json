@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 5,
+  "meshes": 5,
+  "checks": 755,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 1.4235366363365847e-07,
+  "scaled_error": 1.2042790651589534e-07,
+  "max_matrix_entry_error": 2.818877908317141e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 28,
+  "name": "Wankel",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 2945
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 165,
+  "progress": 8,
+  "sha256": "a7b9e39f9cdfa75e96f8309a716f74320f8810a506204a4d343839a1a810d2b1",
+  "input_sha256": "e4b55ff4f327866d76d74f4dccc359dda99debc3e0504d44870ef15f4a272eee",
+  "id": "28",
+  "zh": "汪克尔发动机",
+  "warning": "",
+  "jump": 9.445,
+  "session_start_s": 777.24,
+  "session_length_s": 16.48,
+  "motion_start_s": 163.08,
+  "motion_length_s": 6.04,
+  "project": "Wankel.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

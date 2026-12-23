@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 2,
+  "meshes": 2,
+  "checks": 302,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 8.289185641870409e-08,
+  "scaled_error": 6.995820234470988e-08,
+  "max_matrix_entry_error": 0.0,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 38,
+  "name": "SliderJointSimulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 1420
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 162,
+  "progress": 5,
+  "sha256": "fa97baab96296b77fa40d4e9be4279c1adfd9286ea1135dc0f83c6de98e8a38e",
+  "input_sha256": "cbd766337ff50747375bb07441080e32e0123fddb7b5237289c540b88e175e72",
+  "id": "38",
+  "zh": "移动副",
+  "warning": "",
+  "jump": 7.92,
+  "session_start_s": 949.44,
+  "session_length_s": 14.96,
+  "motion_start_s": 222.48,
+  "motion_length_s": 6.04,
+  "project": "SliderJointSimulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

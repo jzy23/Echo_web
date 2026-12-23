@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 1,
+  "meshes": 1,
+  "checks": 151,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 5.430265467107252e-09,
+  "scaled_error": 5.430265467107252e-09,
+  "max_matrix_entry_error": 2.859607957095278e-07,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 7,
+  "name": "WingNutSimulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 1142
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 160,
+  "progress": 3,
+  "sha256": "97759ab631be0fc6d1c10bf6723206be43d4fb720313042d1f97e42953120bec",
+  "input_sha256": "a12ba5653466ce06a609088fdf4bad335363533fafba7411dce172c08e9a409b",
+  "id": "07",
+  "zh": "网球拍定理",
+  "warning": "",
+  "jump": 7.642,
+  "session_start_s": 204.56,
+  "session_length_s": 14.68,
+  "motion_start_s": 36.24,
+  "motion_length_s": 6.04,
+  "project": "WingNutSimulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}

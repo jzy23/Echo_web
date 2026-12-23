@@ -1,0 +1,66 @@
+{
+  "duration": 6,
+  "steps": 600,
+  "history": 601,
+  "tracks": 7,
+  "meshes": 7,
+  "checks": 1057,
+  "frames": 151,
+  "distinct": 151,
+  "decoded": 151,
+  "node_error_m": 4.7343536813126974e-08,
+  "scaled_error": 4.7343536813126974e-08,
+  "max_matrix_entry_error": 3.227791711690742e-08,
+  "max_sample_lag_s": 0.009999999999999787,
+  "solver_joint_gaps_m": {},
+  "view_joint_gaps_m": {},
+  "display_limit": 3.814697265625e-06,
+  "ok": true,
+  "no": 26,
+  "name": "Gripper1Simulation",
+  "stages": [
+    {
+      "stage": "start",
+      "ms": 600
+    },
+    {
+      "stage": "open",
+      "ms": 1400
+    },
+    {
+      "stage": "model",
+      "ms": 1500
+    },
+    {
+      "stage": "simulation",
+      "ms": 1000
+    },
+    {
+      "stage": "settings",
+      "ms": 2000
+    },
+    {
+      "stage": "solve",
+      "ms": 2191
+    },
+    {
+      "stage": "playback",
+      "ms": 7000
+    }
+  ],
+  "encoded_frames": 163,
+  "progress": 6,
+  "sha256": "96b619dbcbc65942b762e7af2a76de2b3ad726c59b2b10c9cc9686d47b3384fa",
+  "input_sha256": "a02b70cc3a09ff87e45966b5b9dbbc6bc0a87b15ab6a21ed0b677262727660b3",
+  "id": "26",
+  "zh": "机械夹爪（一）",
+  "warning": "",
+  "jump": 8.691,
+  "session_start_s": 738.12,
+  "session_length_s": 15.72,
+  "motion_start_s": 151.0,
+  "motion_length_s": 6.04,
+  "project": "Gripper1Simulation.viewproj",
+  "clip": "session.mp4",
+  "motion": "motion.mp4"
+}
