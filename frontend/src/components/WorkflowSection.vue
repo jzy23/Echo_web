@@ -255,12 +255,18 @@ const steps = [
   }
 
   .step-arrow {
-    top: 24px;
+    z-index: 1;
+    top: 50%;
     right: auto;
-    left: 58px;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    background: #f7fafc;
     color: #95afca;
-    font-size: 24px;
-    transform: rotate(90deg);
+    font-size: 0;
+    transform: rotate(45deg);
   }
 }
 </style>
