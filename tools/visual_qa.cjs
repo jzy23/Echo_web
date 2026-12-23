@@ -303,6 +303,11 @@ async function inspectPage(page, screenshotName) {
     await page.waitForTimeout(5900);
     const captionAfterCancel = await page.locator(".visual-caption strong").textContent();
     assert(captionAfterCancel?.includes("底盘系统建模"), "Autoplay did not recover after pointer cancel");
+
+    await page.locator("#echosim").hover();
+    await page.waitForTimeout(4300);
+    const captionWhileHovered = await page.locator(".visual-caption strong").textContent();
+    assert(captionWhileHovered?.includes("场景与工况"), "Autoplay paused while the carousel was hovered");
   }
 }
 

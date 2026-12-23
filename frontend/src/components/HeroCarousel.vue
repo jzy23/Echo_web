@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { heroSlides } from "../config/hero";
 
 
-const AUTOPLAY_DELAY = 5600;
+const AUTOPLAY_DELAY = 4000;
 const SWIPE_THRESHOLD = 44;
 
 const activeIndex = ref(0);
@@ -86,8 +86,6 @@ onBeforeUnmount(() => {
     id="echosim"
     class="hero-carousel"
     aria-labelledby="hero-title"
-    @mouseenter="stopAutoplay"
-    @mouseleave="startAutoplay"
     @focusin="stopAutoplay"
     @focusout="handleFocusOut"
     @keydown.left.prevent="previousSlide"
