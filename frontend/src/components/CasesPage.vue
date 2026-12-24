@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, ref } from 'vue';
 import CaseVideoDialog from './CaseVideoDialog.vue';
 import { vehicleCases } from '../config/demoCases';
 import instances from '../config/cases.json';
+import { releaseVideo, useVideoLifecycle } from '../composables/useVideoLifecycle';
 
 const dialog = ref(null);
 const agentCases = [
@@ -23,6 +24,7 @@ const mode = ref('session');
 const speed = ref('1');
 const playing = ref(false);
 const player = ref(null);
+useVideoLifecycle(player);
 const list = ref(null);
 const filtered = computed(() => instances.filter(item =>
   (category.value === '全部实例' || item.category === category.value) &&
@@ -36,7 +38,8 @@ function revealSelected() {
 }
 onMounted(() => nextTick(revealSelected));
 function openCase(item, trigger) {
-  player.value?.pause();
+  releaseVideo(player.value);
+  playing.value = false;
   dialog.value.open(item, trigger);
 }
 
@@ -49,15 +52,16 @@ async function start() {
   }
 }
 async function choose(item) {
-  player.value?.pause();
+  releaseVideo(player.value);
   selected.value = item;
   playing.value = false;
   await nextTick();
 }
 async function changeMode(value) {
-  player.value?.pause();
+  releaseVideo(player.value);
   mode.value = value;
   playing.value = false;
+  await nextTick();
   await start();
 }
 async function step(direction) {
@@ -107,7 +111,7 @@ async function step(direction) {
         <div class="library-layout">
           <article class="library-player">
             <header class="player-heading" aria-live="polite"><h3>{{ selected.id }}　{{ selected.title }}</h3><span>{{ selected.project }}.viewproj</span></header>
-            <video v-if="playing" :key="source" ref="player" class="instance-video" :src="source" :poster="media(selected, 'poster.jpg')" controls playsinline preload="metadata" @loadedmetadata="player.playbackRate = Number(speed)"></video>
+            <video v-if="playing" :key="source" ref="player" class="instance-video" :src="source" :poster="media(selected, 'poster.jpg')" controls playsinline preload="none" @loadedmetadata="player.playbackRate = Number(speed)"></video>
             <button v-else class="instance-poster" :aria-label="`播放${selected.id} ${selected.title}${mode === 'session' ? '完整操作' : '动画'}`" @click="start"><img :src="media(selected, 'poster.jpg')" :alt="`${selected.title}封面`" /><span class="play-icon" aria-hidden="true">▶</span></button>
             <div class="player-controls"><button :aria-pressed="mode === 'session'" @click="changeMode('session')">完整操作</button><button :aria-pressed="mode === 'motion'" @click="changeMode('motion')">只看动画</button><button @click="step(-1)">上一例</button><button @click="step(1)">下一例</button><select v-model="speed" aria-label="播放速度" @change="player && (player.playbackRate = Number(speed))"><option value="0.5">0.5 倍</option><option value="1">原速</option><option value="1.5">1.5 倍</option><option value="2">2 倍</option></select></div>
             <div class="player-description"><strong>FreeCAD / EchoMBDS-View 操作与运动回放</strong><p>本例素材包含工程打开、求解设置、进度与回放画面；仿真时长 {{ selected.duration }} 秒，{{ selected.steps }} 个积分步。</p><p v-if="selected.warning" class="case-warning" role="note">{{ selected.warning }}</p></div>

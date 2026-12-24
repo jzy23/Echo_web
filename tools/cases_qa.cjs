@@ -1,11 +1,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const { chromium } = require('../frontend/node_modules/playwright-core');
 const instances = require('../frontend/src/config/cases.json');
 const base = process.argv[2] || 'http://127.0.0.1:5173';
 const output = path.resolve(process.argv[3] || 'artifacts');
 const root = path.resolve(__dirname, '..');
+const manifest = require('./video-manifest.json');
 
 async function readyVideo(video) {
   await video.evaluate(video => new Promise((resolve, reject) => {
@@ -36,6 +38,7 @@ async function cards(page) {
     await page.waitForFunction(() => !document.querySelector('dialog.case-dialog[open]'));
     assert(await button.evaluate(node => document.activeElement === node), 'Focus was not restored');
     assert(await oldVideo.evaluate(video => video.paused), 'Closed video kept playing');
+    assert.equal(await oldVideo.getAttribute('src'), null, 'Closed video retained its download source');
   }
 }
 
@@ -58,7 +61,15 @@ async function screenshot(page, name) {
   assert(!instances.some(item => item.project === 'BouncingBrick'));
   assert.deepEqual(instances.map(item => item.id), Array.from({ length: 41 }, (_, i) => String(i + 1).padStart(2, '0')));
   for (const item of instances) for (const file of ['poster.jpg', 'session.mp4', 'motion.mp4']) {
-    assert(fs.readFileSync(path.join(root, '素材/视频文件/EchoMBDS-View-42', item.id, file)).equals(fs.readFileSync(path.join(root, 'frontend/public/media/mbds', item.id, file))), `Media mismatch ${item.id}/${file}`);
+    const original = fs.readFileSync(path.join(root, '素材/视频文件/EchoMBDS-View-42', item.id, file));
+    const web = fs.readFileSync(path.join(root, 'frontend/public/media/mbds', item.id, file));
+    if (file.endsWith('.jpg')) assert(original.equals(web), `Poster mismatch ${item.id}`);
+    else {
+      const entry = manifest.files.find(entry => entry.path === `mbds/${item.id}/${file}`);
+      assert(entry && entry.faststart, `Missing optimization record ${item.id}/${file}`);
+      assert.equal(createHash('sha256').update(original).digest('hex'), entry.source_sha256);
+      assert.equal(createHash('sha256').update(web).digest('hex'), entry.sha256);
+    }
   }
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
   try {
@@ -135,6 +146,6 @@ async function screenshot(page, name) {
     await home.getByRole('link', { name: /查看更多演示案例/ }).click();
     await home.locator('.cases-hero h1').waitFor();
     assert(home.url().endsWith('/cases/'));
-    console.log('Cases QA passed: responsive 1440/1024/390/320, direct access and refresh, homepage entry, all 6 dialogs and focus restoration on desktop/mobile, 41 source-matched instances, all 82 videos decoded and played, search/categories, playback speed, modes, previous/next, contiguous numbering, lazy media and mobile navigation.');
+    console.log('Cases QA passed: responsive 1440/1024/390/320, direct access and refresh, homepage entry, all 6 dialogs and focus restoration on desktop/mobile, download cleanup, 41 source-verified optimized instances, all 82 videos decoded and played, search/categories, playback speed, modes, previous/next, contiguous numbering, lazy media and mobile navigation.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>环境变量测试</title>
+</head>
+<body>
+    <h1>VITE环境变量测试</h1>
+    <script type="module">
+        console.log('VITE_API_BASE_URL:', import.meta.env.VITE_API_BASE_URL)
+        console.log('所有环境变量:', import.meta.env)
+        
+        // 显示在页面上
+        document.body.innerHTML += `
+            <h2>测试结果：</h2>
+            <p><strong>VITE_API_BASE_URL:</strong> ${import.meta.env.VITE_API_BASE_URL || '未设置'}</p>
+            <p><strong>MODE:</strong> ${import.meta.env.MODE || '未设置'}</p>
+            <p><strong>BASE_URL:</strong> ${import.meta.env.BASE_URL || '未设置'}</p>
+        `
+    </script>
+</body>
+</html>

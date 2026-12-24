@@ -1,8 +1,10 @@
 <script setup>
 import { nextTick, onBeforeUnmount, ref } from "vue";
+import { releaseVideo, useVideoLifecycle } from "../composables/useVideoLifecycle";
 const dialog = ref(null);
 const selected = ref(null);
 const video = ref(null);
+useVideoLifecycle(video);
 let trigger = null;
 async function open(item, source) {
   trigger = source;
@@ -10,15 +12,16 @@ async function open(item, source) {
   await nextTick();
   dialog.value.showModal();
   document.body.classList.add("dialog-open");
+  video.value?.play().catch(() => undefined);
 }
 function closed() {
-  video.value?.pause();
+  releaseVideo(video.value);
   selected.value = null;
   document.body.classList.remove("dialog-open");
   trigger?.focus({ preventScroll: true });
 }
 function close() {
-  video.value?.pause();
+  releaseVideo(video.value);
   dialog.value?.close();
 }
 onBeforeUnmount(() => { video.value?.pause(); document.body.classList.remove("dialog-open"); });
@@ -28,7 +31,7 @@ defineExpose({ open });
   <dialog ref="dialog" class="case-dialog" aria-labelledby="case-dialog-title" @click.self="close" @cancel.prevent="close" @close="closed">
     <div v-if="selected" class="dialog-panel">
       <header><div><span>{{ selected.type }}</span><h3 id="case-dialog-title">{{ selected.title }}</h3></div><button type="button" aria-label="关闭视频" @click="close">×</button></header>
-      <video ref="video" :src="selected.video" :poster="selected.poster" controls autoplay playsinline preload="metadata"></video>
+      <video ref="video" :src="selected.video" :poster="selected.poster" controls playsinline preload="none"></video>
       <dl class="dialog-facts"><div><dt>对象</dt><dd>{{ selected.object }}</dd></div><div><dt>演示目标</dt><dd>{{ selected.target }}</dd></div><div><dt>仿真类型</dt><dd>{{ selected.type }}</dd></div></dl>
     </div>
   </dialog>

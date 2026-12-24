@@ -1,0 +1,44 @@
+{
+"code": 0,
+"message": "success",
+"data": {
+"items": [
+{
+"rank": 1,
+"team_id": 123,
+"team_name": "梦之队",
+"institution": "清华大学",
+"mentors": ["张教授", "李教授"],
+"stage_a_score": 95.50,
+"stage_b_score": 92.30,
+"stage_c_score": 98.00,
+"total_score": 95.26
+},
+{
+"rank": 2,
+"team_id": 124,
+"team_name": "飞鹰队",
+"institution": "北京大学",
+"mentors": ["王老师"],
+"stage_a_score": 90.00,
+"stage_b_score": 95.00,
+"stage_c_score": 93.50,
+"total_score": 93.15
+},
+{
+"rank": 3,
+"team_id": 125,
+"team_name": "创新队",
+"institution": "上海交通大学",
+"mentors": ["李老师", "赵老师"],
+"stage_a_score": 88.00,
+"stage_b_score": 0.00,
+"stage_c_score": 96.00,
+"total_score": 84.80
+}
+],
+"total": 50,
+"page": 1,
+"page_size": 50
+}
+}

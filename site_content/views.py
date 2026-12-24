@@ -13,6 +13,7 @@ SITE_CONFIG = {
         {"label": "核心能力", "href": "#capabilities", "showInFooter": True},
         {"label": "应用场景", "href": "#applications", "showInFooter": True},
         {"label": "案例演示", "href": "/cases/", "showInFooter": True},
+        {"label": "Onsite", "href": "/onsite/"},
         {"label": "技术支持", "href": "#technology"},
         {"label": "关于我们", "href": "#about"},
         {"label": "加入我们", "href": "/careers/"},

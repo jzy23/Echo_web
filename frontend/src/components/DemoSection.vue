@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, ref } from "vue";
+import { useVideoLifecycle } from "../composables/useVideoLifecycle";
 
 import mainPoster from "../assets/applications/passenger-960.jpg";
 import aircraftImage from "../assets/models/aircraft.jpg";
@@ -9,6 +10,7 @@ import trackedVariantImage from "../assets/models/tracked-vehicle-variant.jpg";
 
 
 const mainVideo = ref(null);
+useVideoLifecycle(mainVideo);
 const mainPlaying = ref(false);
 
 const modelExamples = [
@@ -67,7 +69,7 @@ async function playMainCase() {
             :poster="mainPoster"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
           >
             您的浏览器暂不支持视频播放。
           </video>

@@ -35,6 +35,7 @@ def main():
     for source, name in [('前桥平行轮跳', 'wheel-travel'), ('前桥悬架联合调校', 'suspension-tuning'), ('带筋壳体静力分析', 'shell-statics')]:
         shutil.copyfile(ROOT / f'素材/视频文件/agent/{source}.mp4', agent_dest / f'{name}.mp4')
     print(f'Prepared {len(cases)} instances and 3 EchoAgent recordings.')
+    print('Before building Vue, run tools/optimize_videos.py to generate bandwidth-optimized MP4s and refresh the video manifest.')
 
 
 if __name__ == '__main__':
