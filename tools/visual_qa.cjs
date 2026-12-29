@@ -125,15 +125,14 @@ async function assertDemoExperience(page) {
 }
 
 async function assertTechnicalFlow(page) {
-  const flow = page.locator("details.adams-flow");
+  const flow = page.locator("section.adams-flow");
   await flow.scrollIntoViewIfNeeded();
   assert((await flow.count()) === 1, "The ADAMS workflow is missing");
-  await flow.locator("summary").click();
-  assert(await flow.evaluate((details) => details.open), "The ADAMS workflow did not expand");
-  assert(
-    (await flow.locator(".summary-action").textContent()).includes("收起详情"),
-    "The expanded ADAMS workflow still says it can be expanded",
-  );
+  assert((await flow.locator("summary, .summary-action").count()) === 0, "The ADAMS workflow still has collapse controls");
+  assert(await flow.locator(".adams-flow-grid").isVisible(), "The ADAMS workflow is not expanded by default");
+  await flow.locator(".adams-flow-heading").click();
+  assert(await flow.locator(".adams-flow-grid").isVisible(), "Clicking the heading collapsed the workflow");
+  await flow.locator("img").evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
   assert((await flow.locator(".adams-flow-grid > li").count()) === 6, "Expected six ADAMS workflow steps");
 
   const failedImages = await flow.locator("img").evaluateAll((images) =>
@@ -173,6 +172,17 @@ async function assertContactExperience(page, screenshotName) {
     (await page.locator("body.dialog-open").count()) === 0,
     "The page remained locked after closing the contact dialog",
   );
+
+  const locationBefore = page.url();
+  const heroContact = page.getByRole("button", { name: "联系技术团队", exact: true });
+  await heroContact.click();
+  await dialog.waitFor();
+  assert(page.url() === locationBefore, "The hero contact action changed the URL");
+  assert((await dialog.locator('a[href="mailto:ruiyuzongheng@163.com"]').count()) === 1, "Hero contact email is missing");
+  assert((await dialog.locator('a[href="tel:13844222412"]').count()) === 1, "Hero contact phone is missing");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.body.classList.contains("dialog-open"));
+  assert(await heroContact.evaluate((button) => document.activeElement === button), "Hero contact focus was not restored");
 
   const footerPhone = page.locator('.footer-contact a[href="tel:13844222412"]');
   const icpLink = page.getByRole("link", { name: "吉ICP备2026012889号" });
@@ -229,6 +239,8 @@ async function inspectPage(page, screenshotName) {
   await page.locator("#hero-title").waitFor();
   await assertInternalAnchorsResolve(page);
   await assertPrimarySectionsExist(page);
+  const headerLabels = await page.locator(".desktop-nav a").allTextContents();
+  assert(!headerLabels.some((label) => ["应用场景", "技术支持", "关于我们"].includes(label.trim())), "Removed header navigation labels are still present");
 
   const slideCount = await page.locator(".image-stage img").count();
   const firstCaption = await page.locator(".visual-caption strong").textContent();
@@ -324,6 +336,7 @@ async function main() {
     });
     await inspectPage(mobile, "echosim-hero-mobile.png");
     await assertContactExperience(mobile, "echo-web-contact-dialog-mobile.png");
+    await assertTechnicalFlow(mobile);
     await loadLazyImagesForScreenshot(mobile);
     await mobile.screenshot({
       path: path.join(outputDirectory, "echosim-homepage-mobile-full.png"),
@@ -333,6 +346,8 @@ async function main() {
     await mobile.getByRole("button", { name: "打开导航菜单" }).click();
     assert(await mobile.locator("#mobile-menu").isVisible(), "Mobile navigation did not open");
     await assertInternalAnchorsResolve(mobile);
+    const mobileLabels = await mobile.locator("#mobile-menu a").allTextContents();
+    assert(!mobileLabels.some((label) => /应用场景|技术支持|关于我们/.test(label)), "Removed mobile navigation labels are still present");
 
     await mobile.locator('#mobile-menu').getByRole('link', { name: /案例演示/ }).click();
     await mobile.locator('.cases-hero h1').waitFor();

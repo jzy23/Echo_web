@@ -15,6 +15,7 @@ import WorkflowSection from "./components/WorkflowSection.vue";
 
 
 const siteConfig = ref(null);
+const siteHeader = ref(null);
 const configState = ref("loading");
 const configError = ref("");
 const isCareersPage = /^\/careers\/?$/.test(window.location.pathname);
@@ -25,6 +26,10 @@ const navigation = computed(() => (siteConfig.value?.navigation ?? []).map((item
   href: isInnerPage && item.href.startsWith("#") ? `/${item.href}` : item.href,
   active: item.label === (isCareersPage ? "加入我们" : isCasesPage ? "案例演示" : "首页"),
 })));
+
+const headerNavigation = computed(() => navigation.value.filter(
+  (item) => !["应用场景", "技术支持", "关于我们"].includes(item.label),
+));
 
 function isValidSiteConfig(value) {
   return Boolean(
@@ -60,7 +65,7 @@ async function loadSiteConfig() {
 onMounted(() => {
   if (isCasesPage) {
     document.title = "更多演示案例 | EchoSim 车辆仿真平台";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "浏览车辆动力学、EchoAgent 工程演示与 41 个 EchoMBDS-View / FreeCAD 操作录屏和运动回放实例。");
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "浏览车辆动力学、道路与场景仿真、结构与接触分析、EchoAgent 工程演示及 41 个 EchoMBDS-View / FreeCAD 操作录屏和运动回放实例。");
   }
   if (isCareersPage) {
     document.title = "加入我们 | EchoSim 车辆仿真平台";
@@ -80,15 +85,16 @@ onMounted(() => {
 
   <div v-else id="top" class="site-shell">
     <SiteHeader
+      ref="siteHeader"
       :brand="siteConfig.brand"
       :contact="siteConfig.contact"
-      :navigation="navigation"
+      :navigation="headerNavigation"
       :home-href="isInnerPage ? '/' : '#top'"
     />
 
     <CasesPage v-if="isCasesPage" />
     <main v-else-if="!isCareersPage" class="page-stage">
-      <HeroCarousel />
+      <HeroCarousel @contact="siteHeader?.openContactDialog()" />
       <WorkflowSection />
       <CapabilitiesSection />
       <ApplicationsSection />

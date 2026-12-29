@@ -20,6 +20,8 @@ function openContactDialog() {
   document.body.classList.add("dialog-open");
 }
 
+defineExpose({ openContactDialog });
+
 function closeContactDialog() {
   contactDialog.value?.close();
 }

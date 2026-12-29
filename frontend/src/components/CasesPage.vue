@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref } from 'vue';
 import CaseVideoDialog from './CaseVideoDialog.vue';
-import { vehicleCases } from '../config/demoCases';
+import { vehicleCases, scenarioCases, structureCases } from '../config/demoCases';
 import instances from '../config/cases.json';
 import { releaseVideo, useVideoLifecycle } from '../composables/useVideoLifecycle';
 
@@ -12,8 +12,10 @@ const agentCases = [
   { title: '带筋壳体静力分析', type: 'EchoMBS-FEA', object: '带筋壳体', target: '展示线性静力求解、位移和等效应力。使用示例材料和粗网格，尚未验证网格收敛或完成强度验收。', slug: 'shell-statics' },
 ].map(item => ({ ...item, video: `/media/agent/${item.slug}.mp4`, poster: `/media/agent/${item.slug}.jpg` }));
 const sections = [
-  { id: 'vehicle-cases', eyebrow: 'VEHICLE CASES', title: '车辆与特种工况', items: vehicleCases },
-  { id: 'agent-cases', eyebrow: 'ECHOAGENT WORKFLOWS', title: '从需求输入到结果查看', items: agentCases },
+  { id: 'vehicle-cases', nav: '车辆动力学案例', eyebrow: 'VEHICLE CASES', title: '车辆与特种工况', items: vehicleCases },
+  { id: 'scenario-cases', nav: '道路与场景仿真', eyebrow: 'ROAD & SCENARIO', title: '道路与场景仿真', items: scenarioCases },
+  { id: 'structure-cases', nav: '结构与接触仿真', eyebrow: 'STRUCTURE & CONTACT', title: '结构与接触仿真', items: structureCases },
+  { id: 'agent-cases', nav: 'EchoAgent 工程演示', eyebrow: 'ECHOAGENT WORKFLOWS', title: '从需求输入到结果查看', items: agentCases },
 ];
 const categories = ['全部实例', '车辆与悬架', '机构与传动', '机器人', '基础运动'];
 const category = ref('全部实例');
@@ -84,20 +86,20 @@ async function step(direction) {
           <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/#demo">案例演示</a><span>/</span><span>更多演示案例</span></nav>
           <span class="eyebrow">MORE SIMULATION CASES</span>
           <h1>看见真实仿真过程</h1>
-          <p>浏览车辆动力学、EchoAgent 工程任务与 EchoMBDS-View 多体机构实例。每段演示都以实际录屏或运动回放呈现。</p>
+          <p>浏览车辆动力学、道路与场景仿真、结构与接触分析、EchoAgent 工程任务及 EchoMBDS-View 多体机构实例。每段演示都以实际录屏或运动回放呈现。</p>
           <div class="hero-actions"><a class="primary" href="#vehicle-cases">浏览车辆案例 ↓</a><a href="#instance-library">查看 {{ instances.length }} 个仿真实例 ↗</a></div>
         </div>
         <figure class="hero-preview"><img :src="media(defaultInstance, 'poster.jpg')" alt="EchoMBDS-View 第 13 例双横臂悬架真实封面" fetchpriority="high" /><figcaption>EchoMBDS-View · 双横臂悬架</figcaption><span class="instance-count"><b>{{ instances.length }}</b>仿真实例</span></figure>
       </div>
     </section>
-    <nav class="section-nav" aria-label="案例区块导航"><div class="section-inner"><a href="#vehicle-cases">车辆动力学案例</a><a href="#agent-cases">EchoAgent 工程演示</a><a href="#instance-library">EchoMBDS-View 实例库</a></div></nav>
+    <nav class="section-nav" aria-label="案例区块导航"><div class="section-inner"><a v-for="section in sections" :key="section.id" :href="`#${section.id}`">{{ section.nav }}</a><a href="#instance-library">EchoMBDS-View 实例库</a></div></nav>
 
     <section v-for="section in sections" :id="section.id" :key="section.id" class="case-section">
       <div class="section-inner">
-        <header class="section-heading"><div><span class="eyebrow">{{ section.eyebrow }}</span><h2>{{ section.title }}</h2></div><small v-if="section.id === 'vehicle-cases'">点击卡片，观看完整演示 ↗</small></header>
+        <header class="section-heading"><div><span class="eyebrow">{{ section.eyebrow }}</span><h2>{{ section.title }}</h2></div><small>{{ section.items.length }} 个案例 · 点击卡片，观看完整演示 ↗</small></header>
         <div class="demo-grid">
           <button v-for="item in section.items" :key="item.title" class="case-card" type="button" :aria-label="`播放${item.title}`" @click="openCase(item, $event.currentTarget)">
-            <span class="card-preview"><img :src="item.poster" :alt="`${item.title}真实录屏封面`" loading="lazy" /><span class="tag">{{ item.extension ? '扩展案例' : item.type }}</span><span class="play-icon" aria-hidden="true">▶</span></span>
+            <span class="card-preview"><img :src="item.poster" :alt="`${item.title}真实录屏封面`" loading="lazy" /><span class="tag">{{ item.extension ? '扩展案例' : item.type }}</span><span v-if="item.duration" class="duration">{{ item.duration }}</span><span class="play-icon" aria-hidden="true">▶</span></span>
             <span class="card-copy"><strong>{{ item.title }}</strong><span>{{ item.target }}</span><span class="watch">{{ section.id === 'agent-cases' ? '查看操作录屏' : '观看案例' }} →</span></span>
           </button>
         </div>
@@ -145,12 +147,13 @@ h1 { margin:0 0 22px; font-size:clamp(34px,3.7vw,52px); letter-spacing:-.05em; l
 .instance-count { position:absolute; right:-24px; top:-26px; width:110px; height:110px; border:1px solid #38c9f3; border-radius:50%; background:#0b2b50; display:flex; align-items:center; justify-content:center; flex-direction:column; font-size:11px; gap:2px; }
 .instance-count b { font-size:36px; }
 .section-nav { background:#fff; border-bottom:1px solid #dce5ef; }
-.section-nav > div { display:flex; gap:34px; }
+.section-nav > div { display:flex; gap:34px; overflow-x:auto; scrollbar-width:thin; }
+.section-nav a { flex:none; white-space:nowrap; }
 .section-nav a { padding:23px 0 20px; font-size:13px; font-weight:700; color:#557c9e; border-bottom:3px solid transparent; }
 .section-nav a:first-child { border-color:#1457c8; color:#0055df; }
 .section-nav a:hover { color:#0055df; }
 .case-section { padding:74px 0; background:#f5f8fb; }
-#agent-cases { background:#e8f0f8; }
+#agent-cases,#scenario-cases { background:#e8f0f8; }
 .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:36px; }
 h2 { font-size:30px; line-height:1.25; margin:0; letter-spacing:-.04em; }
 .section-heading small { color:#557c9e; font-size:11px; }
@@ -160,6 +163,7 @@ h2 { font-size:30px; line-height:1.25; margin:0; letter-spacing:-.04em; }
 .card-preview { display:block; position:relative; flex:none; width:100%; aspect-ratio:16/9; background:#10191c; }
 .card-preview img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .tag { position:absolute; left:13px; top:13px; border:1px solid #53bce0; border-radius:20px; padding:6px 9px; font-size:10px; color:#e5faff; background:#052640e8; }
+.duration { position:absolute; right:13px; bottom:13px; padding:5px 8px; border-radius:4px; color:#e5faff; background:#052640e8; font-size:11px; font-variant-numeric:tabular-nums; }
 .play-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:50px; height:50px; border-radius:50%; border:1px solid #a1c0d2; background:#062843bb; color:white; padding-left:3px; }
 .card-copy { padding:22px 20px; display:flex; flex-direction:column; gap:12px; flex:1; }
 .card-copy strong { font-size:17px; line-height:1.5; }

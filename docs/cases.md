@@ -4,7 +4,9 @@
 
 ## 内容与媒体
 
-- 现有三段案例的信息在 `frontend/src/config/demoCases.js`，封面沿用 `frontend/src/assets/cases/`，视频沿用 `frontend/public/media/`。
+- 车辆与特种工况共六段，道路与场景仿真两段，结构与接触仿真一段；信息集中在 `frontend/src/config/demoCases.js`。原有三段封面沿用 `frontend/src/assets/cases/`，视频沿用 `frontend/public/media/`。
+- 新增六段原始素材保留于 `素材/视频文件/新建文件夹/`；网页 MP4 和真实关键帧 JPEG 放在 `frontend/public/media/cases/`。运行 `.venv/Scripts/python tools/prepare_additional_cases.py` 可重新生成六段网页副本、960px 封面及优化清单。视频保留原生尺寸，使用现有压缩与 faststart 流程；卡片时长按当前视频实际时长显示。
+- 新分区与车辆、EchoAgent 分区复用相同卡片和 `CaseVideoDialog.vue`；五项区块导航在窄屏横向滚动。只有点击卡片才创建播放器；41 个实例仍指原有多体动力学实例库。
 - 三段 EchoAgent 原始录屏保留于 `素材/视频文件/agent/`；网页副本与从视频抽取的 960px JPEG 封面放在 `frontend/public/media/agent/`。
 - FreeCAD 原始内容保留于 `素材/视频文件/EchoMBDS-View-42/`。以 `index.html`、`summary.csv` 及逐例目录为来源，保留原编号、中文名和工程名；网页数据在 `frontend/src/config/cases.json`。
 - 每例仅把自己的 `poster.jpg`、`session.mp4` 和 `motion.mp4` 复制到 `frontend/public/media/mbds/01/` 至 `41/`。网页不使用合集文件。Vite 构建自动复制 public 媒体到 dist，Nginx 从同一站点根目录提供视频，并支持范围请求。
@@ -40,4 +42,4 @@ node tools/cases_qa.cjs
 
 生产构建可使用 `pnpm --dir frontend preview --port 4173`，然后运行 `node tools/cases_qa.cjs http://127.0.0.1:4173 artifacts/production`。预览使用现有 Vite API 代理连接本地 Django。
 
-案例验收覆盖 1440、1024、390、320px；六张卡片的实际播放、暂停与焦点恢复；41 例素材一致性和全部 82 个 MP4 的解码播放；初始不加载视频；按编号、中文名和工程名搜索、分类、模式、速度、上下例及连续编号；独立页直接访问、刷新、首页入口和移动菜单。截图在 `artifacts/echosim-cases-desktop.png`、`artifacts/echosim-cases-mobile.png`，生产预览截图在 `artifacts/production/`。
+案例验收覆盖 1440、1024、390、320px；十二张卡片的实际播放、暂停与焦点恢复及五项区块导航；41 例素材一致性和全部 82 个实例 MP4 的解码播放；初始不加载视频；按编号、中文名和工程名搜索、分类、模式、速度、上下例及连续编号；独立页直接访问、刷新、首页入口和移动菜单。截图在 `artifacts/echosim-cases-desktop.png`、`artifacts/echosim-cases-mobile.png`，生产预览截图在 `artifacts/production/`。

@@ -112,19 +112,14 @@ const adamsFlow = [
         </div>
       </div>
 
-      <details class="adams-flow">
-        <summary>
-          <span class="flow-summary-copy">
+      <section class="adams-flow" aria-labelledby="adams-flow-title">
+        <header class="adams-flow-heading">
+          <div class="flow-summary-copy">
             <small>TECHNICAL EVIDENCE</small>
-            <strong>查看 ADAMS/Car 模型导入、重建与结果对比</strong>
+            <h3 id="adams-flow-title">查看 ADAMS/Car 模型导入、重建与结果对比</h3>
             <span>通过真实界面展示模型导入、结构检查、详细模型重建、运行模型查看及两类结果一致性对比。</span>
-          </span>
-          <span class="summary-action" aria-hidden="true">
-            <span class="when-closed">展开详情</span>
-            <span class="when-open">收起详情</span>
-            <b>＋</b>
-          </span>
-        </summary>
+          </div>
+        </header>
 
         <ol class="adams-flow-grid">
           <li v-for="step in adamsFlow" :key="step.index">
@@ -140,7 +135,7 @@ const adamsFlow = [
             </figure>
           </li>
         </ol>
-      </details>
+      </section>
     </div>
   </section>
 </template>
@@ -301,18 +296,8 @@ const adamsFlow = [
   box-shadow: 0 9px 22px rgb(22 59 92 / 5%);
 }
 
-.adams-flow summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.adams-flow-heading {
   padding: 21px 24px;
-  gap: 24px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.adams-flow summary::-webkit-details-marker {
-  display: none;
 }
 
 .flow-summary-copy {
@@ -327,7 +312,8 @@ const adamsFlow = [
   letter-spacing: 0.15em;
 }
 
-.flow-summary-copy strong {
+.flow-summary-copy h3 {
+  margin: 0;
   color: #123b65;
   font-size: 17px;
 }
@@ -336,45 +322,6 @@ const adamsFlow = [
   color: #758da5;
   font-size: 11px;
   line-height: 1.6;
-}
-
-.summary-action {
-  display: flex;
-  align-items: center;
-  flex: none;
-  gap: 10px;
-  color: #457091;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-.summary-action b {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border: 1px solid #c8dae7;
-  border-radius: 50%;
-  color: #1476ef;
-  font-size: 18px;
-  font-weight: 400;
-  transition: transform 180ms ease;
-}
-
-.summary-action .when-open {
-  display: none;
-}
-
-.adams-flow[open] .summary-action .when-closed {
-  display: none;
-}
-
-.adams-flow[open] .summary-action .when-open {
-  display: inline;
-}
-
-.adams-flow[open] .summary-action b {
-  transform: rotate(45deg);
 }
 
 .adams-flow-grid {
@@ -463,13 +410,8 @@ const adamsFlow = [
     gap: 14px;
   }
 
-  .adams-flow summary {
-    align-items: flex-start;
+  .adams-flow-heading {
     padding: 18px;
-  }
-
-  .summary-action > span {
-    display: none !important;
   }
 
   .adams-flow-grid {

@@ -34,6 +34,12 @@ def sources():
     }.items():
         yield ARCHIVE / f"{original}.mp4", MEDIA / f"{name}.mp4", False
     for name, original in {
+        "scene-editing": "场景编辑", "opendrive-scene": "加载opendrive高度图道路及场景",
+        "articulated-bus-turn": "铰链公交车90°转弯", "sports-car-dlc": "跑车双移线",
+        "suv-fishhook": "suv鱼钩转向", "body-impact": "弹塑性与自接触",
+    }.items():
+        yield ARCHIVE / f"新建文件夹/{original}.mp4", MEDIA / f"cases/{name}.mp4", True
+    for name, original in {
         "wheel-travel": "前桥平行轮跳", "suspension-tuning": "前桥悬架联合调校",
         "shell-statics": "带筋壳体静力分析",
     }.items():

@@ -4,6 +4,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { heroSlides } from "../config/hero";
 
 
+const emit = defineEmits(["contact"]);
+
 const AUTOPLAY_DELAY = 4000;
 const SWIPE_THRESHOLD = 44;
 
@@ -101,12 +103,12 @@ onBeforeUnmount(() => {
         <p class="hero-summary">统一建模 · 动力学仿真 · 场景测试 · 闭环验证</p>
 
         <div class="hero-actions">
-          <a class="primary-action" href="#contact">
+          <button class="primary-action" type="button" @click="emit('contact')">
             <span>联系技术团队</span>
             <svg aria-hidden="true" viewBox="0 0 18 18">
               <path d="M3.5 9h10M10 5.5 13.5 9 10 12.5" />
             </svg>
-          </a>
+          </button>
           <a
             class="secondary-action"
             href="#demo"
@@ -304,6 +306,9 @@ h1 span {
 }
 
 .primary-action {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
   gap: 12px;
   background: #1476ef;
   box-shadow: 0 14px 30px rgb(0 61 157 / 28%);

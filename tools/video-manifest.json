@@ -1068,8 +1068,80 @@
       "source_sha256": "7b150175266ffc81ac176e9167eca6b8f0ea4eb727081246d830f2e4d1801dc0",
       "sha256": "4eee96f19bd19a6292ed616c08ffcad2d311f32a61f6b2926dde07b5161741df",
       "faststart": true
+    },
+    {
+      "path": "cases/scene-editing.mp4",
+      "source": "素材/视频文件/新建文件夹/场景编辑.mp4",
+      "source_bytes": 5568253,
+      "bytes": 4773997,
+      "duration": 51.5,
+      "average_kbps": 741.6,
+      "method": "h264-crf26-vbv900k",
+      "source_sha256": "34964780c15f971d87129f6d5101a5ef6bbfe3019fbf1546c570bba4e2d0ca33",
+      "sha256": "e1da60589ea627b5c6e836706f9f16cab37122c1cdfad294c70c81ec5eb31d5d",
+      "faststart": true
+    },
+    {
+      "path": "cases/opendrive-scene.mp4",
+      "source": "素材/视频文件/新建文件夹/加载opendrive高度图道路及场景.mp4",
+      "source_bytes": 5123294,
+      "bytes": 2862490,
+      "duration": 34.2,
+      "average_kbps": 669.6,
+      "method": "h264-crf26-vbv900k",
+      "source_sha256": "a349a14cfb4730f6bff97c5d950506848a4ec2f1b12e080de381649f1f1e8ec7",
+      "sha256": "2d158c21a8c9a9522586cf33c09afaef42e842da37cb146aa727173798b331b0",
+      "faststart": true
+    },
+    {
+      "path": "cases/articulated-bus-turn.mp4",
+      "source": "素材/视频文件/新建文件夹/铰链公交车90°转弯.mp4",
+      "source_bytes": 16280490,
+      "bytes": 3611360,
+      "duration": 45.63,
+      "average_kbps": 633.2,
+      "method": "h264-crf26-vbv900k",
+      "source_sha256": "7b613ad3f24d4ba20f9dab7af922c79e242bd4294af957b32db62d0a7328d494",
+      "sha256": "3abbe22a314ea69fff6bcb760a886a27d2766fc69779169b8eda10a452165300",
+      "faststart": true
+    },
+    {
+      "path": "cases/sports-car-dlc.mp4",
+      "source": "素材/视频文件/新建文件夹/跑车双移线.mp4",
+      "source_bytes": 49735437,
+      "bytes": 2845106,
+      "duration": 41.8,
+      "average_kbps": 544.5,
+      "method": "h264-crf26-vbv900k",
+      "source_sha256": "fad7a5c73db65c752672588deeb68e38eed6191a3d330dff44beff0230218148",
+      "sha256": "2b0d5f01a458d32c1365e18ccbbf9fa1dd7e9539945e9657cc4d5eee8b005564",
+      "faststart": true
+    },
+    {
+      "path": "cases/suv-fishhook.mp4",
+      "source": "素材/视频文件/新建文件夹/suv鱼钩转向.mp4",
+      "source_bytes": 15288853,
+      "bytes": 2663530,
+      "duration": 36.43,
+      "average_kbps": 584.9,
+      "method": "h264-crf26-vbv900k",
+      "source_sha256": "a263723cfe0f784af61e978b29f4896aecce449a8d8447bf941d34a3a66bdc36",
+      "sha256": "6f2a83eef735806d8c551cbde70c9c10311e03edc2b3861451348c0d9363092c",
+      "faststart": true
+    },
+    {
+      "path": "cases/body-impact.mp4",
+      "source": "素材/视频文件/新建文件夹/弹塑性与自接触.mp4",
+      "source_bytes": 1977609,
+      "bytes": 1342608,
+      "duration": 20.1,
+      "average_kbps": 534.4,
+      "method": "h264-crf26-vbv900k",
+      "source_sha256": "1992e242584c0d6a49a8ec8a44225c01161c6a498d94b06effc9b51fdf4caf47",
+      "sha256": "3bc99fa7ea4399edab34506061885c4cf6007e6f4f59b93bb8ea126c3d663c2f",
+      "faststart": true
     }
   ],
-  "source_bytes": 217505372,
-  "bytes": 80677171
+  "source_bytes": 311479308,
+  "bytes": 98776262
 }

@@ -22,12 +22,12 @@ async function readyVideo(video) {
 
 async function cards(page) {
   const buttons = page.locator('.demo-grid .case-card');
-  assert.equal(await buttons.count(), 6);
+  assert.equal(await buttons.count(), 12);
   for (const grid of await page.locator('.demo-grid').all()) {
     const sizes = await grid.locator('.card-preview').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()));
     assert(sizes.every(size => Math.abs(size.width / size.height - 16 / 9) < .01), 'Card previews must remain 16:9');
   }
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < await buttons.count(); i++) {
     const button = buttons.nth(i);
     await button.click();
     const dialog = page.locator('dialog.case-dialog[open]');
@@ -44,7 +44,7 @@ async function cards(page) {
 
 async function screenshot(page, name) {
   // Load section images while leaving instance thumbnails lazy inside their scroll area.
-  for (const section of ['.cases-hero', '#vehicle-cases', '#agent-cases', '#instance-library', '.contact-footer']) {
+  for (const section of ['.cases-hero', '#vehicle-cases', '#scenario-cases', '#structure-cases', '#agent-cases', '#instance-library', '.contact-footer']) {
     await page.locator(section).scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
   }
@@ -59,6 +59,13 @@ async function screenshot(page, name) {
   assert.equal(instances.length, 41);
   assert.equal(new Set(instances.map(item => item.id)).size, 41);
   assert(!instances.some(item => item.project === 'BouncingBrick'));
+  const additional = manifest.files.filter(entry => entry.path.startsWith('cases/'));
+  assert.equal(additional.length, 6);
+  for (const entry of additional) {
+    assert(entry.faststart, `Missing faststart ${entry.path}`);
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root, entry.source))).digest('hex'), entry.source_sha256);
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root, 'frontend/public/media', entry.path))).digest('hex'), entry.sha256);
+  }
   assert.deepEqual(instances.map(item => item.id), Array.from({ length: 41 }, (_, i) => String(i + 1).padStart(2, '0')));
   for (const item of instances) for (const file of ['poster.jpg', 'session.mp4', 'motion.mp4']) {
     const original = fs.readFileSync(path.join(root, '素材/视频文件/EchoMBDS-View-42', item.id, file));
@@ -86,7 +93,11 @@ async function screenshot(page, name) {
       assert.equal(await page.locator('.instance-list button').count(), 41);
       assert.equal((await page.locator('.desktop-nav .active').textContent()).trim(), '案例演示');
       assert.equal(await page.locator('.desktop-nav a').nth(1).getAttribute('href'), '/#echosim');
-      assert.equal(await page.locator('.section-nav a').count(), 3);
+      assert.equal(await page.locator('.section-nav a').count(), 5);
+      for (const link of await page.locator('.section-nav a').all()) {
+        const href = await link.getAttribute('href');
+        assert.equal(await page.locator(href).count(), 1, `Missing section ${href}`);
+      }
       assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `Overflow ${width}px`);
       if (width === 1440 || width === 390) {
         await page.reload({ waitUntil: 'networkidle' });
@@ -146,6 +157,6 @@ async function screenshot(page, name) {
     await home.getByRole('link', { name: /查看更多演示案例/ }).click();
     await home.locator('.cases-hero h1').waitFor();
     assert(home.url().endsWith('/cases/'));
-    console.log('Cases QA passed: responsive 1440/1024/390/320, direct access and refresh, homepage entry, all 6 dialogs and focus restoration on desktop/mobile, download cleanup, 41 source-verified optimized instances, all 82 videos decoded and played, search/categories, playback speed, modes, previous/next, contiguous numbering, lazy media and mobile navigation.');
+    console.log('Cases QA passed: responsive 1440/1024/390/320, five section anchors, direct access and refresh, homepage entry, all 12 dialogs and focus restoration on desktop/mobile, download cleanup, 41 source-verified optimized instances, all 82 videos decoded and played, search/categories, playback speed, modes, previous/next, contiguous numbering, lazy media and mobile navigation.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
