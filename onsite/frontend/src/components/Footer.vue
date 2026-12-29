@@ -20,18 +20,14 @@
     <div class="record-info-center">
       <div class="record-info">
         <el-icon class="record-icon"><Document /></el-icon>
-        <span class="record-number">京ICP备2026000000号</span>
-      </div>
-      <div class="record-info">
-        <el-icon class="record-icon"><DocumentChecked /></el-icon>
-        <span class="record-number">京公网安备11010802030000号</span>
+        <a class="record-number" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">吉ICP备2026012889号</a>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
-import { Cpu, Document, DocumentChecked } from '@element-plus/icons-vue'
+import { Cpu, Document } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -110,7 +106,13 @@ const contactUs = () => {
 }
 
 .record-number {
+  color: inherit;
   font-weight: 500;
+  text-decoration: none;
+}
+
+.record-number:hover {
+  color: #165dff;
 }
 
 .footer-links {
