@@ -28,7 +28,7 @@ const navigation = computed(() => (siteConfig.value?.navigation ?? []).map((item
 })));
 
 const headerNavigation = computed(() => navigation.value.filter(
-  (item) => !["应用场景", "技术支持", "关于我们"].includes(item.label),
+  (item) => !["EchoSim", "应用场景", "技术支持", "关于我们"].includes(item.label),
 ));
 
 function isValidSiteConfig(value) {

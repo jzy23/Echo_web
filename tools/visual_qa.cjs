@@ -240,7 +240,7 @@ async function inspectPage(page, screenshotName) {
   await assertInternalAnchorsResolve(page);
   await assertPrimarySectionsExist(page);
   const headerLabels = await page.locator(".desktop-nav a").allTextContents();
-  assert(!headerLabels.some((label) => ["应用场景", "技术支持", "关于我们"].includes(label.trim())), "Removed header navigation labels are still present");
+  assert(!headerLabels.some((label) => ["EchoSim", "应用场景", "技术支持", "关于我们"].includes(label.trim())), "Removed header navigation labels are still present");
 
   const slideCount = await page.locator(".image-stage img").count();
   const firstCaption = await page.locator(".visual-caption strong").textContent();
@@ -347,7 +347,7 @@ async function main() {
     assert(await mobile.locator("#mobile-menu").isVisible(), "Mobile navigation did not open");
     await assertInternalAnchorsResolve(mobile);
     const mobileLabels = await mobile.locator("#mobile-menu a").allTextContents();
-    assert(!mobileLabels.some((label) => /应用场景|技术支持|关于我们/.test(label)), "Removed mobile navigation labels are still present");
+    assert(!mobileLabels.some((label) => /EchoSim|应用场景|技术支持|关于我们/.test(label)), "Removed mobile navigation labels are still present");
 
     await mobile.locator('#mobile-menu').getByRole('link', { name: /案例演示/ }).click();
     await mobile.locator('.cases-hero h1').waitFor();
