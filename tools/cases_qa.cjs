@@ -92,7 +92,7 @@ async function screenshot(page, name) {
       assert((await page.locator('.player-heading').textContent()).includes('13　双横臂悬架'));
       assert.equal(await page.locator('.instance-list button').count(), 41);
       assert.equal((await page.locator('.desktop-nav .active').textContent()).trim(), '案例演示');
-      assert.equal(await page.locator('.desktop-nav a').nth(1).getAttribute('href'), '/#echosim');
+      assert.equal(await page.locator('.desktop-nav a[href="/#capabilities"]').count(), 1);
       assert.equal(await page.locator('.section-nav a').count(), 5);
       for (const link of await page.locator('.section-nav a').all()) {
         const href = await link.getAttribute('href');
@@ -153,10 +153,20 @@ async function screenshot(page, name) {
       await page.close();
     }
     const home = await browser.newPage();
+    let siteConfigRequests = 0;
+    home.on('request', request => {
+      if (new URL(request.url()).pathname === '/api/site-config/') siteConfigRequests++;
+    });
     await home.goto(base, { waitUntil: 'networkidle' });
+    const initialDocument = await home.evaluate(() => performance.timeOrigin);
     await home.getByRole('link', { name: /查看更多演示案例/ }).click();
     await home.locator('.cases-hero h1').waitFor();
     assert(home.url().endsWith('/cases/'));
+    assert.equal(await home.evaluate(() => performance.timeOrigin), initialDocument);
+    await home.goBack();
+    await home.locator('#demo').waitFor();
+    assert.equal(await home.evaluate(() => performance.timeOrigin), initialDocument);
+    assert.equal(siteConfigRequests, 1, 'Internal navigation requested the site config again');
     console.log('Cases QA passed: responsive 1440/1024/390/320, five section anchors, direct access and refresh, homepage entry, all 12 dialogs and focus restoration on desktop/mobile, download cleanup, 41 source-verified optimized instances, all 82 videos decoded and played, search/categories, playback speed, modes, previous/next, contiguous numbering, lazy media and mobile navigation.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

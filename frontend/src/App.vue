@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 
 import ApplicationsSection from "./components/ApplicationsSection.vue";
 import CapabilitiesSection from "./components/CapabilitiesSection.vue";
@@ -12,19 +12,21 @@ import SiteConfigState from "./components/SiteConfigState.vue";
 import SiteHeader from "./components/SiteHeader.vue";
 import TechnologySection from "./components/TechnologySection.vue";
 import WorkflowSection from "./components/WorkflowSection.vue";
+import { useSiteNavigation } from "./composables/useSiteNavigation";
 
 
 const siteConfig = ref(null);
 const siteHeader = ref(null);
 const configState = ref("loading");
 const configError = ref("");
-const isCareersPage = /^\/careers\/?$/.test(window.location.pathname);
-const isCasesPage = /^\/cases\/?$/.test(window.location.pathname);
-const isInnerPage = isCareersPage || isCasesPage;
+const { page, handleClick, scrollToInitialAnchor } = useSiteNavigation();
+const isCareersPage = computed(() => page.value === "careers");
+const isCasesPage = computed(() => page.value === "cases");
+const isInnerPage = computed(() => page.value !== "home");
 const navigation = computed(() => (siteConfig.value?.navigation ?? []).map((item) => ({
   ...item,
-  href: isInnerPage && item.href.startsWith("#") ? `/${item.href}` : item.href,
-  active: item.label === (isCareersPage ? "加入我们" : isCasesPage ? "案例演示" : "首页"),
+  href: isInnerPage.value && item.href.startsWith("#") ? `/${item.href}` : item.href,
+  active: item.label === (isCareersPage.value ? "加入我们" : isCasesPage.value ? "案例演示" : "首页"),
 })));
 
 const headerNavigation = computed(() => navigation.value.filter(
@@ -54,6 +56,8 @@ async function loadSiteConfig() {
 
     siteConfig.value = data;
     configState.value = "ready";
+    await nextTick();
+    scrollToInitialAnchor();
   } catch (error) {
     console.error("Unable to load site configuration.", error);
     siteConfig.value = null;
@@ -62,17 +66,28 @@ async function loadSiteConfig() {
   }
 }
 
-onMounted(() => {
-  if (isCasesPage) {
-    document.title = "更多演示案例 | EchoSim 车辆仿真平台";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "浏览车辆动力学、道路与场景仿真、结构与接触分析、EchoAgent 工程演示及 41 个 EchoMBDS-View / FreeCAD 操作录屏和运动回放实例。");
-  }
-  if (isCareersPage) {
-    document.title = "加入我们 | EchoSim 车辆仿真平台";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "查看吉林省睿语智软科技有限公司的招聘岗位与岗位要求，加入 EchoSim 团队。");
-  }
-  loadSiteConfig();
-});
+const description = document.querySelector('meta[name="description"]');
+const metadata = {
+  home: {
+    title: document.title,
+    description: description?.content,
+  },
+  cases: {
+    title: "更多演示案例 | EchoSim 车辆仿真平台",
+    description: "浏览车辆动力学、道路与场景仿真、结构与接触分析、EchoAgent 工程演示及 41 个 EchoMBDS-View / FreeCAD 操作录屏和运动回放实例。",
+  },
+  careers: {
+    title: "加入我们 | EchoSim 车辆仿真平台",
+    description: "查看吉林省睿语智软科技有限公司的招聘岗位与岗位要求，加入 EchoSim 团队。",
+  },
+};
+
+watch(page, (currentPage) => {
+  document.title = metadata[currentPage].title;
+  if (description) description.content = metadata[currentPage].description;
+}, { immediate: true });
+
+onMounted(loadSiteConfig);
 </script>
 
 <template>
@@ -83,7 +98,7 @@ onMounted(() => {
     @retry="loadSiteConfig"
   />
 
-  <div v-else id="top" class="site-shell">
+  <div v-else id="top" class="site-shell" @click="handleClick">
     <SiteHeader
       ref="siteHeader"
       :brand="siteConfig.brand"
